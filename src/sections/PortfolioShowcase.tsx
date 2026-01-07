@@ -22,7 +22,7 @@ export const PortfolioShowcase = () => {
   ];
 
   return (
-    <section id="portfolio" className="py-32 bg-primary relative z-20">
+    <section id="portfolio" className="py-32 relative z-20">
       <div className="container mx-auto px-6">
         <div className="mb-16 text-center">
           <Reveal width="100%">

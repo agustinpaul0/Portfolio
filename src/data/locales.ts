@@ -20,9 +20,18 @@ export interface StackItem {
   level: string;
 }
 
+export interface EducationItem {
+  id: number;
+  degree: string;
+  institution: string;
+  year: string;
+  desc: string;
+}
+
 export interface Translation {
   nav: {
     home: string;
+    education: string;
     showcase: string;
     contact: string;
   };
@@ -30,6 +39,10 @@ export interface Translation {
     greeting: string;
     role: string;
     highlight: string;
+  };
+  education: {
+    title: string;
+    subtitle: string;
   };
   tabs: {
     projects: string;
@@ -52,6 +65,7 @@ export interface Translation {
     projects: ProjectItem[];
     stack: StackItem[];
     certificates: CertificateItem[];
+    education: EducationItem[];
   };
 }
 
@@ -59,6 +73,7 @@ export const resources: Record<"es" | "en", Translation> = {
   es: {
     nav: {
       home: "Inicio",
+      education: "Educación",
       showcase: "Portafolio",
       contact: "Contacto",
     },
@@ -66,6 +81,10 @@ export const resources: Record<"es" | "en", Translation> = {
       greeting: "BIENVENIDO A MI PORTAFOLIO",
       role: "Desarrollador",
       highlight: "Full Stack",
+    },
+    education: {
+      title: "Formación Académica",
+      subtitle: "Estudios",
     },
     tabs: {
       projects: "Proyectos",
@@ -133,11 +152,28 @@ export const resources: Record<"es" | "en", Translation> = {
             "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2670&auto=format&fit=crop",
         },
       ],
+      education: [
+        {
+          id: 1,
+          degree: "Ingeniería en Sistemas",
+          institution: "Universidad Tecnológica Nacional",
+          year: "2019 - Presente",
+          desc: "Formación sólida en algoritmos, estructuras de datos y arquitectura de software. Especialización en metodologías ágiles.",
+        },
+        {
+          id: 2,
+          degree: "Desarrollador Web Full Stack",
+          institution: "Coderhouse",
+          year: "2023",
+          desc: "Bootcamp intensivo (+300 horas) enfocado en MERN Stack (MongoDB, Express, React, Node.js) y desarrollo de proyectos prácticos.",
+        },
+      ],
     },
   },
   en: {
     nav: {
       home: "Home",
+      education: "Education",
       showcase: "Portfolio",
       contact: "Contact",
     },
@@ -145,6 +181,10 @@ export const resources: Record<"es" | "en", Translation> = {
       greeting: "WELCOME TO MY PORTFOLIO",
       role: "Full Stack",
       highlight: "Developer",
+    },
+    education: {
+      title: "Academic Background",
+      subtitle: "Studies",
     },
     tabs: {
       projects: "Projects",
@@ -210,6 +250,22 @@ export const resources: Record<"es" | "en", Translation> = {
           date: "2022",
           image:
             "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2670&auto=format&fit=crop",
+        },
+      ],
+      education: [
+        {
+          id: 1,
+          degree: "Systems Engineering",
+          institution: "National Technological University",
+          year: "2019 - Present",
+          desc: "Strong background in algorithms, data structures, and software architecture. Specialization in agile methodologies.",
+        },
+        {
+          id: 2,
+          degree: "Full Stack Web Developer",
+          institution: "Coderhouse",
+          year: "2023",
+          desc: "Intensive bootcamp (+300 hours) focused on MERN Stack (MongoDB, Express, React, Node.js) and practical project development.",
         },
       ],
     },

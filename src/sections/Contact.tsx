@@ -47,8 +47,6 @@ export const Contact = () => {
   return (
     <section id="contact" className="py-32 relative overflow-hidden">
       {/* Decoración de fondo */}
-      <div className="absolute bottom-0 right-0 w-125 h-125 bg-accent/5 rounded-full blur-3xl pointer-events-none"></div>
-
       <div className="container mx-auto px-6 max-w-5xl relative z-10">
         <Reveal width="100%">
           <div className="text-center mb-16">

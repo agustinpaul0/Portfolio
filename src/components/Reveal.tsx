@@ -31,7 +31,7 @@ export const Reveal = ({
         }}
         initial="hidden"
         animate={mainControls}
-        transition={{ duration: 0.6, delay: delay, ease: "easeOut" }}
+        transition={{ duration: 0.3, delay: delay, ease: "easeOut" }}
       >
         {children}
       </motion.div>

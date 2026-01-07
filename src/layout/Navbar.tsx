@@ -14,8 +14,9 @@ export const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navs = [
+const navs = [
     { name: t.nav.home, href: "#home" },
+    { name: t.nav.education, href: "#education" },
     { name: t.nav.showcase, href: "#portfolio" },
     { name: t.nav.contact, href: "#contact" },
   ];

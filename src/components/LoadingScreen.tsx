@@ -28,7 +28,7 @@ export const LoadingScreen = ({ onComplete }: Props) => {
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-primary"
+      className="fixed inset-0 z-50 flex items-center justify-center"
       initial={{ opacity: 1 }}
       exit={{
         opacity: 0,

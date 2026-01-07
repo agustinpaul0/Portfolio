@@ -1,68 +1,78 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+@theme {
+  /* Nueva Paleta: Púrpura Neon a Índigo */
+  --color-primary: #0f172a;
+  /* Slate 900 (Fondo) */
+  --color-secondary: #1e293b;
+  /* Slate 800 (Tarjetas) */
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  /* Color de acento principal (Púrpura) */
+  --color-accent: #a855f7;
+  /* Color secundario para gradientes (Índigo) */
+  --color-accentHover: #6366f1;
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
+  --font-poppins: 'Poppins', sans-serif;
 
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
+  --animate-blob: blob 7s infinite;
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
+  @keyframes blob {
+    0% {
+      transform: translate(0px, 0px) scale(1);
+    }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
+    33% {
+      transform: translate(30px, -50px) scale(1.1);
+    }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+    66% {
+      transform: translate(-20px, 20px) scale(0.9);
+    }
+
+    100% {
+      transform: translate(0px, 0px) scale(1);
+    }
   }
-  a:hover {
-    color: #747bff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
   }
-  button {
-    background-color: #f9f9f9;
+
+  body {
+    background-color: var(--color-primary);
+    color: white;
+    font-family: var(--font-poppins);
+    overflow-x: hidden;
+  }
+
+  /* Utility para el gradiente de texto */
+  .text-gradient {
+    @apply text-transparent bg-clip-text bg-linear-to-r from-accent to-accentHover;
+  }
+
+  /* Utility para el gradiente de fondo (botones) */
+  .bg-gradient-main {
+    @apply bg-linear-to-r from-accent to-accentHover hover:from-[#9333ea] hover:to-[#4f46e5];
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-primary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent);
   }
 }

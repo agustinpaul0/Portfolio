@@ -1,35 +1,46 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import { LanguageProvider } from "./context/LanguageContext";
+import { Navbar } from "./layout/Navbar";
+import { Hero } from "./sections/Hero";
+import { PortfolioShowcase } from "./sections/PortfolioShowcase";
+import { Contact } from "./sections/Contact";
+import { LoadingScreen } from "./components/LoadingScreen";
+
+const Footer = () => (
+  <footer className="bg-primary py-8 text-center text-gray-600 text-sm border-t border-white/5 relative z-10">
+    <div className="container mx-auto px-6">
+      <p>© {new Date().getFullYear()} Designed & Built with ❤️ by You.</p>
+    </div>
+  </footer>
+);
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [isLoaded, setIsLoaded] = useState(false);
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <LanguageProvider>
+      <div className="min-h-screen bg-primary text-white font-poppins selection:bg-accent selection:text-white">
+        <AnimatePresence mode="wait">
+          {!isLoaded && (
+            <LoadingScreen key="loader" onComplete={() => setIsLoaded(true)} />
+          )}
+        </AnimatePresence>
+
+        {isLoaded && (
+          <>
+            <Navbar />
+            <main>
+              <Hero />
+              <PortfolioShowcase />
+              <Contact />
+            </main>
+            <Footer />
+          </>
+        )}
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    </LanguageProvider>
+  );
 }
 
-export default App
+export default App;

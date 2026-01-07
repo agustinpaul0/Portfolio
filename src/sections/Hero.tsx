@@ -38,16 +38,16 @@ export const Hero = () => {
             impactante con arquitectura de software robusta.
           </p>
 
-          <div className="mt-10 flex gap-4">
-            <a
-              href="#portfolio"
-              className="bg-gradient-main text-white px-8 py-4 rounded-full font-bold shadow-[0_0_20px_rgba(168,85,247,0.4)] hover:shadow-[0_0_30px_rgba(168,85,247,0.6)] transition-all transform hover:scale-105"
-            >
+          <div className="mt-10 flex flex-col sm:flex-row gap-6">
+            {/* Botón Principal Neon */}
+            <a href="#portfolio" className="btn-neon">
               Ver Proyectos
             </a>
+
+            {/* Botón Secundario Neon Outline */}
             <a
               href="#contact"
-              className="px-8 py-4 rounded-full font-bold text-white border border-white/10 hover:bg-white/5 hover:border-accent transition-all"
+              className="btn-neon-outline flex items-center justify-center gap-2"
             >
               Contactame
             </a>

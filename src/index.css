@@ -76,3 +76,55 @@
     background: var(--color-accent);
   }
 }
+
+@layer components {
+  .btn-neon {
+    @apply relative px-8 py-4 rounded-full font-bold text-white transition-all duration-300 flex items-center justify-center gap-2;
+    
+    /* CAMBIO: Gradiente mucho más oscuro y profundo (Purple 800 -> Indigo 900) */
+    background: linear-gradient(90deg, #581c87, #312e81);
+    
+    /* Borde fino para definición */
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    
+    /* Sombra inicial suave pero brillante */
+    box-shadow: 
+      0 0 15px rgba(88, 28, 135, 0.5), /* Glow oscuro base */
+      0 0 5px rgba(168, 85, 247, 0.3); /* Glow fino brillante */
+  }
+
+  .btn-neon:hover {
+    transform: scale(1.05) translateY(-2px);
+    
+    /* Al hover, el fondo se aclara ligeramente para simular encendido */
+    background: linear-gradient(90deg, #7e22ce, #4338ca);
+    
+    /* EXPLOSIÓN DE LUZ */
+    box-shadow: 
+      0 0 25px rgba(168, 85, 247, 0.6),  /* Halo Violeta */
+      0 0 50px rgba(67, 56, 202, 0.4),   /* Halo Índigo lejano */
+      inset 0 0 20px rgba(255, 255, 255, 0.2); /* Reflejo interior */
+      
+    border-color: rgba(168, 85, 247, 0.8);
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+  }
+
+  /* Botón Secundario (Outline) - Ajustado para contrastar mejor */
+  .btn-neon-outline {
+    @apply relative px-8 py-4 rounded-full font-bold transition-all duration-300 bg-transparent border;
+    
+    border-color: #581c87; /* Borde oscuro inicial */
+    color: #a855f7; /* Texto brillante para leerse bien sobre negro */
+    box-shadow: inset 0 0 10px rgba(88, 28, 135, 0.1);
+  }
+
+  .btn-neon-outline:hover {
+    background: rgba(88, 28, 135, 0.3); /* Fondo semitransparente oscuro */
+    border-color: #a855f7; /* Borde se enciende */
+    color: white;
+    box-shadow: 
+        0 0 20px rgba(168, 85, 247, 0.4), 
+        inset 0 0 10px rgba(168, 85, 247, 0.2);
+    text-shadow: 0 0 8px #a855f7;
+  }
+}

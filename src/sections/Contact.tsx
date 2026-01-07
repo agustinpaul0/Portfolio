@@ -122,7 +122,7 @@ export const Contact = () => {
             <button
               disabled={isSubmitting}
               type="submit"
-              className="w-full bg-gradient-main text-white font-bold py-4 rounded-xl hover:shadow-[0_0_30px_rgba(168,85,247,0.4)] hover:scale-[1.02] transition-all flex justify-center items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed font-poppins text-lg"
+              className="w-full btn-neon mt-4 disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none"
             >
               {isSubmitting ? (
                 <>

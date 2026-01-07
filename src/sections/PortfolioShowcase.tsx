@@ -61,10 +61,8 @@ export const PortfolioShowcase = () => {
                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                       />
                       <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <a
-                          href={project.link}
-                          className="bg-gradient-main text-white px-6 py-3 rounded-full font-bold flex items-center gap-2 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300"
-                        >
+                        {/* Usamos btn-neon pero un poco más pequeño (py-2) */}
+                        <a href={project.link} className="btn-neon py-2! px-6!">
                           Demo Live <ExternalLink size={18} />
                         </a>
                       </div>
@@ -131,9 +129,7 @@ export const PortfolioShowcase = () => {
                       <h4 className="font-bold text-white text-lg font-poppins">
                         {cert.name}
                       </h4>
-                      <p className="text-accent font-medium">
-                        {cert.issuer}
-                      </p>
+                      <p className="text-accent font-medium">{cert.issuer}</p>
                       <p className="text-gray-500 text-sm mt-1">{cert.date}</p>
                     </div>
                     <div className="text-accent/50">

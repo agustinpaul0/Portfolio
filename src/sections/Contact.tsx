@@ -40,7 +40,7 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-32 relative overflow-hidden">
+    <section id="contact" className="py-20 relative overflow-hidden">
       <div className="container mx-auto px-6 max-w-5xl relative z-10">
         <Reveal width="100%">
           <SectionHeading 
@@ -121,7 +121,7 @@ export const Contact = () => {
             <button
               disabled={isSubmitting}
               type="submit"
-              className="w-full btn-neon mt-4 disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none"
+              className="w-full text-lg mt-4 btn-neon cursor-pointer hover:scale-100 hover:translate-y-0 hover:shadow-none hover:text-shadow-none hover:bg-[linear-gradient(90deg,#bc67fd,#312e81)] disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none"
             >
               {isSubmitting ? (
                 <>

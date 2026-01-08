@@ -1,144 +1,52 @@
 import { useState } from "react";
 import { useLanguage } from "../../context/LanguageContext";
 import { Reveal } from "../../components/general/Reveal";
-import {
-  ExternalLink,
-  Layers,
-  Award,
-  FolderGit2,
-  CheckCircle2,
-} from "lucide-react";
-
-type TabType = "projects" | "stack" | "certs";
+import { Layers, Award, FolderGit2 } from "lucide-react";
+import { TabsNav, type TabType, type Tab } from "./TabsNav";
+import { ProjectsGrid } from "./ProjectsGrid";
+import { StackGrid } from "./StackGrid";
+import { CertsGrid } from "./CertsGrid";
+import { SectionHeading } from "../../components/general/SectionHeading";
 
 export const PortfolioShowcase = () => {
   const { translation } = useLanguage();
   const [activeTab, setActiveTab] = useState<TabType>("projects");
 
-  const tabs = [
-    { id: "projects", label: translation.tabs.projects, icon: FolderGit2 },
-    { id: "stack", label: translation.tabs.stack, icon: Layers },
-    { id: "certs", label: translation.tabs.certs, icon: Award },
+  const tabs: Tab[] = [
+    { id: "projects", label: translation.portfolio_showcase.tabs.projects, icon: FolderGit2 },
+    { id: "stack", label: translation.portfolio_showcase.tabs.stack, icon: Layers },
+    { id: "certs", label: translation.portfolio_showcase.tabs.certs, icon: Award },
   ];
 
   return (
-    <section id="portfolio" className="py-32 relative z-20">
+    <section id="portfolio" className="py-20 relative z-20">
       <div className="container mx-auto px-6">
         <div className="mb-16 text-center">
           <Reveal width="100%">
-            <h2 className="font-poppins text-4xl md:text-5xl font-bold text-white mb-10">
-              {translation.nav.showcase}
-            </h2>
-            <div className="inline-flex bg-secondary/30 backdrop-blur-sm p-1.5 rounded-2xl border border-white/5 overflow-x-auto max-w-full">
-              {tabs.map((tab) => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id as TabType)}
-                  className={`flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-300 whitespace-nowrap font-poppins ${
-                    activeTab === tab.id
-                      ? "bg-gradient-main text-white shadow-[0_0_20px_rgba(168,85,247,0.3)]"
-                      : "text-gray-400 hover:text-white hover:bg-white/5"
-                  }`}
-                >
-                  <tab.icon size={18} />
-                  {tab.label}
-                </button>
-              ))}
-            </div>
+            <SectionHeading
+              title={translation.portfolio_showcase.title}
+              subtitle={translation.portfolio_showcase.subtitle}
+            />
+
+            <TabsNav
+              tabs={tabs}
+              activeTab={activeTab}
+              onChange={setActiveTab}
+            />
           </Reveal>
         </div>
 
         <div className="min-h-100">
           {activeTab === "projects" && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-              {translation.data.projects.map((project, index) => (
-                <Reveal key={project.id} delay={index * 0.1}>
-                  <div className="group bg-secondary/20 backdrop-blur-md rounded-3xl overflow-hidden border border-white/5 hover:border-accent/30 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_10px_40px_-10px_rgba(168,85,247,0.15)]">
-                    <div className="h-64 overflow-hidden relative">
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                      />
-                      <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        {/* Usamos btn-neon pero un poco más pequeño (py-2) */}
-                        <a href={project.link} className="btn-neon py-2 px-6">
-                          Demo Live <ExternalLink size={18} />
-                        </a>
-                      </div>
-                    </div>
-                    <div className="p-8">
-                      <h3 className="text-2xl font-bold text-white mb-3 font-poppins">
-                        {project.title}
-                      </h3>
-                      <p className="text-gray-400 mb-6 leading-relaxed text-sm">
-                        {project.desc}
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {project.tech.map((tech) => (
-                          <span
-                            key={tech}
-                            className="text-xs font-semibold bg-white/5 text-accent px-3 py-1 rounded-full border border-white/10"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+            <ProjectsGrid projects={translation.data.projects} />
           )}
 
           {activeTab === "stack" && (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              {translation.data.stack.map((item, idx) => (
-                <Reveal key={idx} delay={idx * 0.05}>
-                  <div className="bg-secondary/20 backdrop-blur-md p-6 rounded-2xl border border-white/5 flex flex-col items-center justify-center gap-4 hover:bg-secondary/40 transition-colors group">
-                    <div className="w-16 h-16 bg-primary/50 rounded-2xl flex items-center justify-center text-accent shadow-inner group-hover:text-white group-hover:bg-gradient-main transition-all duration-300">
-                      <Layers size={32} />
-                    </div>
-                    <div className="text-center">
-                      <h4 className="font-bold text-white font-poppins text-lg">
-                        {item.name}
-                      </h4>
-                      <span className="text-xs text-gray-500">
-                        {item.level}
-                      </span>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+            <StackGrid stack={translation.data.stack} />
           )}
 
           {activeTab === "certs" && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {translation.data.certificates.map((cert, idx) => (
-                <Reveal key={cert.id} delay={idx * 0.1}>
-                  <div className="flex items-center gap-6 bg-secondary/20 backdrop-blur-md p-6 rounded-2xl border border-white/5 hover:border-accent/30 transition-all">
-                    <div className="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-800">
-                      <img
-                        src={cert.image}
-                        alt={cert.name}
-                        className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity"
-                      />
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-bold text-white text-lg font-poppins">
-                        {cert.name}
-                      </h4>
-                      <p className="text-accent font-medium">{cert.issuer}</p>
-                      <p className="text-gray-500 text-sm mt-1">{cert.date}</p>
-                    </div>
-                    <div className="text-accent/50">
-                      <CheckCircle2 size={28} />
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+            <CertsGrid certs={translation.data.certificates} />
           )}
         </div>
       </div>

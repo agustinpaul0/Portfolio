@@ -41,7 +41,7 @@ export const LoadingScreen = ({ onComplete }: Props) => {
     >
       <ColourfulBlurBackground />
       <div className="z-10 text-center">
-        <span className="font-poppins text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-linear-to-r from-accent to-accentHover whitespace-pre-wrap">
+        <span className="font-poppins text-4xl md:text-7xl font-bold bg-clip-text text-white whitespace-pre-wrap">
           {text}
           <span className="w-0.75 h-10 md:h-15 bg-white inline-block ml-1 animate-pulse align-middle"></span>
         </span>

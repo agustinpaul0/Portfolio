@@ -78,6 +78,10 @@
     @apply bg-linear-to-r from-accent to-accentHover hover:from-[#9333ea] hover:to-[#4f46e5];
   }
 
+	.bg-neon-gradient {
+    background: linear-gradient(90deg, #bc67fd, #312e81);
+  }
+
   .btn-neon {
     @apply relative px-8 py-4 rounded-full font-bold text-white transition-all duration-300 flex items-center justify-center gap-2;
     background: linear-gradient(90deg, #bc67fd, #312e81);

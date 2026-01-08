@@ -11,8 +11,8 @@ export const Education = () => {
       <div className="container mx-auto px-6 max-w-4xl">
         <Reveal width="100%">
           <SectionHeading
-            title={translation.contact.title}
-            subtitle={translation.contact.subtitle}
+            title={translation.education.title}
+            subtitle={translation.education.subtitle}
           />
         </Reveal>
 

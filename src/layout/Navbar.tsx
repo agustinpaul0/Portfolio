@@ -32,7 +32,7 @@ export const Navbar = () => {
       <div className="container mx-auto px-6 flex justify-between items-center">
         <a
           href="#hero"
-          className="text-xl font-bold tracking-tighter text-white font-poppins"
+          className="text-2xl font-bold tracking-tighter text-white font-poppins"
         >
           PAUL<span className="text-accent ml-2">AGUSTIN</span>
         </a>
@@ -43,7 +43,7 @@ export const Navbar = () => {
             <a
               key={link.name}
               href={link.href}
-              className="text-sm font-medium text-gray-400 hover:text-accent transition-colors"
+              className="text-lg font-medium text-gray-400 hover:text-accent transition-colors"
             >
               {link.name}
             </a>

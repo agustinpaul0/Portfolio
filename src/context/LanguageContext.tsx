@@ -1,12 +1,12 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { content, type Translation } from "../data/content";
+import { data, type Content } from "../data/content";
 
 type Language = "es" | "en";
 
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
-  translation: Translation;
+  translation: Content;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(
@@ -14,8 +14,8 @@ const LanguageContext = createContext<LanguageContextType | undefined>(
 );
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [language, setLanguage] = useState<Language>("es");
-  const translation = content[language];
+  const [language, setLanguage] = useState<Language>("en");
+  const translation = data[language];
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, translation }}>

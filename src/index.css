@@ -1,22 +1,15 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
 @theme {
-  /* Nueva Paleta: Púrpura Neon a Índigo */
+  /* GLOBAL CSS VARIABLES */
   --color-primary: #050510;
-  /* Slate 900 (Fondo) */
   --color-secondary: #1e293b;
-  /* Slate 800 (Tarjetas) */
-
-  /* Color de acento principal (Púrpura) */
   --color-accent: #a855f7;
-  /* Color secundario para gradientes (Índigo) */
   --color-accentHover: #6366f1;
-
   --font-poppins: 'Poppins', sans-serif;
-
   --animate-blob: blob 7s infinite;
 
+  /* ANIMATIONS */
   @keyframes blob {
     0% {
       transform: translate(0px, 0px) scale(1);
@@ -36,6 +29,7 @@
   }
 }
 
+/* GLOBAL STYLES FOR SOME HTML TAGS */
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -48,17 +42,14 @@
     overflow-x: hidden;
   }
 
-  /* Utility para el gradiente de texto */
-  .text-gradient {
-    @apply text-transparent bg-clip-text bg-linear-to-r from-accent to-accentHover;
+  /* Scrollbar for Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #334155 var(--color-primary);
   }
+  
+  /* Scrollbar for Chrome, Safari, Edge */
 
-  /* Utility para el gradiente de fondo (botones) */
-  .bg-gradient-main {
-    @apply bg-linear-to-r from-accent to-accentHover hover:from-[#9333ea] hover:to-[#4f46e5];
-  }
-
-  /* Scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
   }
@@ -77,54 +68,51 @@
   }
 }
 
+/* REUSABLE TALWIND CSS CLASSES/COMPONENTS */
 @layer components {
+  .text-gradient {
+    @apply text-transparent bg-clip-text bg-linear-to-r from-[#bc67fd] to-[#342faa];
+  }
+
+  .bg-gradient-main {
+    @apply bg-linear-to-r from-accent to-accentHover hover:from-[#9333ea] hover:to-[#4f46e5];
+  }
+
   .btn-neon {
     @apply relative px-8 py-4 rounded-full font-bold text-white transition-all duration-300 flex items-center justify-center gap-2;
-    
-    /* CAMBIO: Gradiente mucho más oscuro y profundo (Purple 800 -> Indigo 900) */
-    background: linear-gradient(90deg, #581c87, #312e81);
-    
-    /* Borde fino para definición */
+    background: linear-gradient(90deg, #bc67fd, #312e81);
     border: 1px solid rgba(168, 85, 247, 0.3);
-    
-    /* Sombra inicial suave pero brillante */
-    box-shadow: 
-      0 0 15px rgba(88, 28, 135, 0.5), /* Glow oscuro base */
-      0 0 5px rgba(168, 85, 247, 0.3); /* Glow fino brillante */
+    box-shadow:
+      0 0 15px rgba(88, 28, 135, 0.5),
+      0 0 5px rgba(168, 85, 247, 0.3);
   }
 
   .btn-neon:hover {
     transform: scale(1.05) translateY(-2px);
-    
-    /* Al hover, el fondo se aclara ligeramente para simular encendido */
-    background: linear-gradient(90deg, #7e22ce, #4338ca);
-    
-    /* EXPLOSIÓN DE LUZ */
-    box-shadow: 
-      0 0 25px rgba(168, 85, 247, 0.6),  /* Halo Violeta */
-      0 0 50px rgba(67, 56, 202, 0.4),   /* Halo Índigo lejano */
-      inset 0 0 20px rgba(255, 255, 255, 0.2); /* Reflejo interior */
-      
+    background: linear-gradient(90deg, #bc67fd, #4338ca);
+    box-shadow:
+      0 0 25px rgba(168, 85, 247, 0.6),
+      0 0 50px rgba(67, 56, 202, 0.4),
+      inset 0 0 20px rgba(255, 255, 255, 0.2);
     border-color: rgba(168, 85, 247, 0.8);
     text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
   }
 
-  /* Botón Secundario (Outline) - Ajustado para contrastar mejor */
   .btn-neon-outline {
     @apply relative px-8 py-4 rounded-full font-bold transition-all duration-300 bg-transparent border;
-    
-    border-color: #581c87; /* Borde oscuro inicial */
-    color: #a855f7; /* Texto brillante para leerse bien sobre negro */
+    border-color: #581c87;
+    color: #a855f7;
     box-shadow: inset 0 0 10px rgba(88, 28, 135, 0.1);
   }
 
   .btn-neon-outline:hover {
-    background: rgba(88, 28, 135, 0.3); /* Fondo semitransparente oscuro */
-    border-color: #a855f7; /* Borde se enciende */
+    transform: scale(1.05) translateY(-2px);
+    background: rgba(88, 28, 135, 0.3);
+    border-color: #a855f7;
     color: white;
-    box-shadow: 
-        0 0 20px rgba(168, 85, 247, 0.4), 
-        inset 0 0 10px rgba(168, 85, 247, 0.2);
+    box-shadow:
+      0 0 20px rgba(168, 85, 247, 0.4),
+      inset 0 0 10px rgba(168, 85, 247, 0.2);
     text-shadow: 0 0 8px #a855f7;
   }
 }

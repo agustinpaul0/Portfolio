@@ -62,7 +62,7 @@ export const PortfolioShowcase = () => {
                       />
                       <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                         {/* Usamos btn-neon pero un poco más pequeño (py-2) */}
-                        <a href={project.link} className="btn-neon py-2! px-6!">
+                        <a href={project.link} className="btn-neon py-2 px-6">
                           Demo Live <ExternalLink size={18} />
                         </a>
                       </div>

@@ -33,7 +33,7 @@ export const LoadingScreen = ({ onComplete }: Props) => {
       exit={{
         opacity: 0,
         y: -50,
-        transition: { duration: 0.8, ease: "easeInOut" },
+        transition: { duration: 1, ease: "easeInOut" },
       }}
     >
       {/* Luces Neon de fondo para el loading */}

@@ -20,12 +20,10 @@ export const Hero = () => {
             {t.hero.greeting}
           </span>
 
-          {/* Nombre con el nuevo gradiente */}
           <h1 className="font-poppins font-black text-6xl md:text-8xl lg:text-9xl tracking-tighter text-white mb-4 leading-[0.9]">
-            JUAN <span className="text-gradient">PEREZ</span>
+            PAUL<span className="text-gradient ml-8">AGUSTIN</span>
           </h1>
 
-          {/* Línea divisoria Neon */}
           <div className="h-1.5 w-32 bg-linear-to-r from-accent to-accentHover my-8 rounded-full shadow-[0_0_20px_#a855f7]"></div>
 
           <h2 className="font-poppins text-2xl md:text-4xl text-gray-300 font-light max-w-2xl mx-auto leading-relaxed">
@@ -39,12 +37,10 @@ export const Hero = () => {
           </p>
 
           <div className="mt-10 flex flex-col sm:flex-row gap-6">
-            {/* Botón Principal Neon */}
             <a href="#portfolio" className="btn-neon">
               Ver Proyectos
             </a>
 
-            {/* Botón Secundario Neon Outline */}
             <a
               href="#contact"
               className="btn-neon-outline flex items-center justify-center gap-2"

@@ -4,7 +4,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { LanguageToggle } from "../components/LanguageToggle";
 
 export const Navbar = () => {
-  const { t } = useLanguage();
+  const { translation } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -15,10 +15,10 @@ export const Navbar = () => {
   }, []);
 
 const navs = [
-    { name: t.nav.home, href: "#home" },
-    { name: t.nav.education, href: "#education" },
-    { name: t.nav.showcase, href: "#portfolio" },
-    { name: t.nav.contact, href: "#contact" },
+    { name: translation.nav.home, href: "#home" },
+    { name: translation.nav.education, href: "#education" },
+    { name: translation.nav.showcase, href: "#portfolio" },
+    { name: translation.nav.contact, href: "#contact" },
   ];
 
   return (

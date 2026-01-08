@@ -12,13 +12,13 @@ import {
 type TabType = "projects" | "stack" | "certs";
 
 export const PortfolioShowcase = () => {
-  const { t } = useLanguage();
+  const { translation } = useLanguage();
   const [activeTab, setActiveTab] = useState<TabType>("projects");
 
   const tabs = [
-    { id: "projects", label: t.tabs.projects, icon: FolderGit2 },
-    { id: "stack", label: t.tabs.stack, icon: Layers },
-    { id: "certs", label: t.tabs.certs, icon: Award },
+    { id: "projects", label: translation.tabs.projects, icon: FolderGit2 },
+    { id: "stack", label: translation.tabs.stack, icon: Layers },
+    { id: "certs", label: translation.tabs.certs, icon: Award },
   ];
 
   return (
@@ -27,7 +27,7 @@ export const PortfolioShowcase = () => {
         <div className="mb-16 text-center">
           <Reveal width="100%">
             <h2 className="font-poppins text-4xl md:text-5xl font-bold text-white mb-10">
-              {t.nav.showcase}
+              {translation.nav.showcase}
             </h2>
             <div className="inline-flex bg-secondary/30 backdrop-blur-sm p-1.5 rounded-2xl border border-white/5 overflow-x-auto max-w-full">
               {tabs.map((tab) => (
@@ -51,7 +51,7 @@ export const PortfolioShowcase = () => {
         <div className="min-h-100">
           {activeTab === "projects" && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-              {t.data.projects.map((project, index) => (
+              {translation.data.projects.map((project, index) => (
                 <Reveal key={project.id} delay={index * 0.1}>
                   <div className="group bg-secondary/20 backdrop-blur-md rounded-3xl overflow-hidden border border-white/5 hover:border-accent/30 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_10px_40px_-10px_rgba(168,85,247,0.15)]">
                     <div className="h-64 overflow-hidden relative">
@@ -93,7 +93,7 @@ export const PortfolioShowcase = () => {
 
           {activeTab === "stack" && (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              {t.data.stack.map((item, idx) => (
+              {translation.data.stack.map((item, idx) => (
                 <Reveal key={idx} delay={idx * 0.05}>
                   <div className="bg-secondary/20 backdrop-blur-md p-6 rounded-2xl border border-white/5 flex flex-col items-center justify-center gap-4 hover:bg-secondary/40 transition-colors group">
                     <div className="w-16 h-16 bg-primary/50 rounded-2xl flex items-center justify-center text-accent shadow-inner group-hover:text-white group-hover:bg-gradient-main transition-all duration-300">
@@ -115,7 +115,7 @@ export const PortfolioShowcase = () => {
 
           {activeTab === "certs" && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {t.data.certificates.map((cert, idx) => (
+              {translation.data.certificates.map((cert, idx) => (
                 <Reveal key={cert.id} delay={idx * 0.1}>
                   <div className="flex items-center gap-6 bg-secondary/20 backdrop-blur-md p-6 rounded-2xl border border-white/5 hover:border-accent/30 transition-all">
                     <div className="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-800">

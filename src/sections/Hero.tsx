@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useLanguage } from "../context/LanguageContext";
 
 export const Hero = () => {
-  const { t } = useLanguage();
+  const { translation } = useLanguage();
 
   return (
     <section
@@ -17,7 +17,7 @@ export const Hero = () => {
           className="flex flex-col items-center"
         >
           <span className="font-poppins text-accent font-semibold tracking-[0.2em] text-sm md:text-base uppercase mb-6 drop-shadow-[0_0_10px_rgba(168,85,247,0.5)]">
-            {t.hero.greeting}
+            {translation.hero.greeting}
           </span>
 
           <h1 className="font-poppins font-black text-6xl md:text-8xl lg:text-9xl tracking-tighter text-white mb-4 leading-[0.9]">
@@ -27,8 +27,8 @@ export const Hero = () => {
           <div className="h-1.5 w-32 bg-linear-to-r from-accent to-accentHover my-8 rounded-full shadow-[0_0_20px_#a855f7]"></div>
 
           <h2 className="font-poppins text-2xl md:text-4xl text-gray-300 font-light max-w-2xl mx-auto leading-relaxed">
-            {t.hero.role}{" "}
-            <span className="font-semibold text-white">{t.hero.highlight}</span>
+            {translation.hero.role}{" "}
+            <span className="font-semibold text-white">{translation.hero.highlight}</span>
           </h2>
 
           <p className="mt-8 text-gray-400 max-w-lg text-lg">

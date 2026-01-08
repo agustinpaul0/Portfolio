@@ -3,7 +3,7 @@ import { Reveal } from "../components/Reveal";
 import { GraduationCap, Calendar } from "lucide-react";
 
 export const Education = () => {
-  const { t } = useLanguage();
+  const { translation } = useLanguage();
 
   return (
     <section id="education" className="py-20 relative z-10">
@@ -11,16 +11,16 @@ export const Education = () => {
         <Reveal width="100%">
           <div className="text-center mb-16">
             <span className="text-accent text-sm font-bold uppercase tracking-[0.2em]">
-              {t.education.subtitle}
+              {translation.education.subtitle}
             </span>
             <h2 className="font-poppins text-3xl md:text-5xl font-bold text-white mt-4">
-              {t.education.title}
+              {translation.education.title}
             </h2>
           </div>
         </Reveal>
 
         <div className="space-y-8">
-          {t.data.education.map((item, index) => (
+          {translation.data.education.map((item, index) => (
             <Reveal key={item.id} delay={index * 0.1} width="100%">
               <div className="group relative bg-secondary/30 backdrop-blur-md border border-white/5 rounded-2xl p-8 hover:bg-secondary/50 transition-all duration-300 hover:border-accent/30">
                 {/* Linea lateral decorativa */}

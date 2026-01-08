@@ -7,10 +7,10 @@ interface Props {
 
 export const LoadingScreen = ({ onComplete }: Props) => {
   const [text, setText] = useState("");
-  const fullText = "Welcome to my portfolio.";
+  const fullText = "Welcome to my portfolio!";
 
   useEffect(() => {
-    // Efecto de máquina de escribir
+    /* Typewriter effect */
     let index = 0;
     const interval = setInterval(() => {
       setText(fullText.slice(0, index));
@@ -18,8 +18,8 @@ export const LoadingScreen = ({ onComplete }: Props) => {
       if (index > fullText.length) {
         clearInterval(interval);
         setTimeout(() => {
-          onComplete(); // Avisamos que terminó
-        }, 1000); // Espera 1 segundo extra antes de irse
+          onComplete();
+        }, 1500);
       }
     }, 100);
 
@@ -33,13 +33,11 @@ export const LoadingScreen = ({ onComplete }: Props) => {
       exit={{
         opacity: 0,
         y: -50,
-        transition: { duration: 1, ease: "easeInOut" },
+        transition: { duration: 0.4, ease: "easeInOut" },
       }}
     >
-      {/* Luces Neon de fondo para el loading */}
       <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-accent rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
       <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-accentHover rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob [animation-delay:2s]"></div>
-
       <div className="z-10 text-center">
         <span className="font-poppins text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-linear-to-r from-accent to-accentHover">
           {text}

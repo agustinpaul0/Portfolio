@@ -5,7 +5,7 @@ import { Send, Loader2, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "../components/SocialIcons";
 
 export const Contact = () => {
-  const { t } = useLanguage();
+  const { translation } = useLanguage();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<null | "success" | "error">(null);
 
@@ -51,10 +51,10 @@ export const Contact = () => {
         <Reveal width="100%">
           <div className="text-center mb-16">
             <span className="text-accent text-sm font-bold uppercase tracking-[0.2em]">
-              {t.contact.subtitle}
+              {translation.contact.subtitle}
             </span>
             <h2 className="font-poppins text-4xl md:text-5xl font-bold text-white mt-4">
-              {t.contact.title}
+              {translation.contact.title}
             </h2>
           </div>
         </Reveal>
@@ -65,7 +65,7 @@ export const Contact = () => {
               Vamos a conectar
             </h3>
             <p className="text-gray-400 leading-relaxed text-lg">
-              {t.contact.desc}
+              {translation.contact.desc}
             </p>
 
             <div className="flex gap-4 pt-4">
@@ -100,21 +100,21 @@ export const Contact = () => {
                 required
                 name="name"
                 type="text"
-                placeholder={t.contact.name}
+                placeholder={translation.contact.name}
                 className="w-full bg-primary/60 border border-gray-700/50 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/50 transition-all placeholder:text-gray-600 font-poppins"
               />
               <input
                 required
                 name="email"
                 type="email"
-                placeholder={t.contact.email}
+                placeholder={translation.contact.email}
                 className="w-full bg-primary/60 border border-gray-700/50 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/50 transition-all placeholder:text-gray-600 font-poppins"
               />
               <textarea
                 required
                 name="message"
                 rows={4}
-                placeholder={t.contact.msg}
+                placeholder={translation.contact.msg}
                 className="w-full bg-primary/60 border border-gray-700/50 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/50 transition-all resize-none placeholder:text-gray-600 font-poppins"
               ></textarea>
             </div>
@@ -126,23 +126,23 @@ export const Contact = () => {
             >
               {isSubmitting ? (
                 <>
-                  {t.contact.sending} <Loader2 className="animate-spin" />
+                  {translation.contact.sending} <Loader2 className="animate-spin" />
                 </>
               ) : (
                 <>
-                  {t.contact.send} <Send size={20} />
+                  {translation.contact.send} <Send size={20} />
                 </>
               )}
             </button>
 
             {status === "success" && (
               <p className="text-green-400 text-center font-bold">
-                ✨ {t.contact.success}
+                ✨ {translation.contact.success}
               </p>
             )}
             {status === "error" && (
               <p className="text-red-400 text-center font-bold">
-                ⚠️ {t.contact.error}
+                ⚠️ {translation.contact.error}
               </p>
             )}
           </form>

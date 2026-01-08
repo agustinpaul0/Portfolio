@@ -6,7 +6,7 @@ type Language = "es" | "en";
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
-  t: Translation;
+  translation: Translation;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(
@@ -15,10 +15,10 @@ const LanguageContext = createContext<LanguageContextType | undefined>(
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [language, setLanguage] = useState<Language>("es");
-  const t = resources[language];
+  const translation = resources[language];
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+    <LanguageContext.Provider value={{ language, setLanguage, translation }}>
       {children}
     </LanguageContext.Provider>
   );

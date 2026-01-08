@@ -15,7 +15,7 @@ export const Navbar = () => {
   }, []);
 
 const navs = [
-    { name: translation.nav.home, href: "#home" },
+    { name: translation.nav.home, href: "#about" },
     { name: translation.nav.education, href: "#education" },
     { name: translation.nav.showcase, href: "#portfolio" },
     { name: translation.nav.contact, href: "#contact" },
@@ -31,10 +31,10 @@ const navs = [
     >
       <div className="container mx-auto px-6 flex justify-between items-center">
         <a
-          href="#"
+          href="#about"
           className="text-xl font-bold tracking-tighter text-white font-poppins"
         >
-          PAUL<span className="text-accent">AGUSTIN</span>
+          PAUL<span className="text-accent ml-2">AGUSTIN</span>
         </a>
 
         {/* Desktop */}

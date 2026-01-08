@@ -2,11 +2,12 @@ import { motion } from "framer-motion";
 import { useLanguage } from "../context/LanguageContext";
 
 export const Hero = () => {
-  const { translation } = useLanguage();
+  const { translation, language } = useLanguage();
+  const cvFile = language === "en" ? "/PAUL_AGUSTIN_CV_EN.pdf" : "/PAUL_AGUSTIN_CV_ES.pdf";
 
   return (
     <section
-      id="home"
+      id="about"
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
       <div className="container mx-auto px-6 relative z-10 text-center">
@@ -38,12 +39,14 @@ export const Hero = () => {
             <a href="#portfolio" className="btn-neon">
               {translation.hero.portfolio_btn_txt}
             </a>
-
             <a
               href="#contact"
-              className="btn-neon-outline flex items-center justify-center gap-2"
+              className="btn-neon-alt"
             >
               {translation.hero.contact_btn_txt}
+            </a>
+            <a href={cvFile} download className="btn-neon-outline flex items-center justify-center gap-2">
+              {translation.hero.cv_btn_txt}
             </a>
           </div>
         </motion.div>

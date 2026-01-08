@@ -7,7 +7,7 @@ export const Hero = () => {
 
   return (
     <section
-      id="about"
+      id="hero"
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
       <div className="container mx-auto px-6 relative z-10 text-center">

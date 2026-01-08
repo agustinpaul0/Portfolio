@@ -1,6 +1,7 @@
 import { useLanguage } from "../context/LanguageContext";
-import { Reveal } from "../components/Reveal";
+import { Reveal } from "../components/general/Reveal";
 import { GraduationCap, Calendar } from "lucide-react";
+import { SectionHeading } from "../components/general/SectionHeading";
 
 export const Education = () => {
   const { translation } = useLanguage();
@@ -9,14 +10,10 @@ export const Education = () => {
     <section id="education" className="py-20 relative z-10">
       <div className="container mx-auto px-6 max-w-4xl">
         <Reveal width="100%">
-          <div className="text-center mb-16">
-            <span className="text-accent text-sm font-bold uppercase tracking-[0.2em]">
-              {translation.education.subtitle}
-            </span>
-            <h2 className="font-poppins text-3xl md:text-5xl font-bold text-white mt-4">
-              {translation.education.title}
-            </h2>
-          </div>
+          <SectionHeading
+            title={translation.contact.title}
+            subtitle={translation.contact.subtitle}
+          />
         </Reveal>
 
         <div className="space-y-8">

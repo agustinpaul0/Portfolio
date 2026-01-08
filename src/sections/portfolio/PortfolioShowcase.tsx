@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useLanguage } from "../context/LanguageContext";
-import { Reveal } from "../components/Reveal";
+import { useLanguage } from "../../context/LanguageContext";
+import { Reveal } from "../../components/general/Reveal";
 import {
   ExternalLink,
   Layers,

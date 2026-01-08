@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
-import { LanguageToggle } from "../components/LanguageToggle";
+import { LanguageToggle } from "../components/general/LanguageToggle";
 
 export const Navbar = () => {
   const { translation } = useLanguage();
@@ -14,8 +14,8 @@ export const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-const navs = [
-    { name: translation.nav.home, href: "#about" },
+  const navs = [
+    { name: translation.nav.home, href: "#hero" },
     { name: translation.nav.education, href: "#education" },
     { name: translation.nav.showcase, href: "#portfolio" },
     { name: translation.nav.contact, href: "#contact" },
@@ -31,7 +31,7 @@ const navs = [
     >
       <div className="container mx-auto px-6 flex justify-between items-center">
         <a
-          href="#about"
+          href="#hero"
           className="text-xl font-bold tracking-tighter text-white font-poppins"
         >
           PAUL<span className="text-accent ml-2">AGUSTIN</span>

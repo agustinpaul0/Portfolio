@@ -76,10 +76,10 @@ export interface Translation {
   };
 }
 
-export const resources: Record<"es" | "en", Translation> = {
+export const content: Record<"es" | "en", Translation> = {
   es: {
     loading_screen: {
-      welcome_message: "¡Bienvenida/o! \n\n Hago cosas que funcionan (en mi máquina, al menos).",
+      welcome_message: "¡Hola Mundo!",
     },
     nav: {
       home: "Sobre mí",
@@ -186,7 +186,7 @@ export const resources: Record<"es" | "en", Translation> = {
   },
   en: {
     loading_screen: {
-      welcome_message: "Welcome! \n\n I make things that work. (On my machine, at least).",
+      welcome_message: "Hello World!",
     },
     nav: {
       home: "About me",

@@ -4,11 +4,11 @@ import { LanguageProvider } from "./context/LanguageContext";
 import { Navbar } from "./layout/Navbar";
 import { Hero } from "./sections/Hero";
 import { Education } from "./sections/Education";
-import { PortfolioShowcase } from "./sections/PortfolioShowcase";
+import { PortfolioShowcase } from "./sections/portfolio/PortfolioShowcase";
 import { Contact } from "./sections/Contact";
-import { LoadingScreen } from "./components/LoadingScreen";
+import { LoadingScreen } from "./components/general/LoadingScreen";
 import { Footer } from "./sections/Footer";
-import { AppBackground } from "./components/AppBackground";
+import { AppBackground } from "./components/general/AppBackground";
 
 const App = () => {
   const [isLoaded, setIsLoaded] = useState(false);

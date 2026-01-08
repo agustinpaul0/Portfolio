@@ -1,4 +1,4 @@
-import { useLanguage } from "../context/LanguageContext";
+import { useLanguage } from "../../context/LanguageContext";
 
 export const LanguageSelector = () => {
   const { language, setLanguage } = useLanguage();

@@ -19,9 +19,9 @@ export const LinkedinIcon = ({ size = 24 }: { size?: number }) => (
     width={size}
     height={size}
     viewBox="0 0 24 24"
-    fill="none"
+    fill="currentColor"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth="1"
     strokeLinecap="round"
     strokeLinejoin="round"
   >

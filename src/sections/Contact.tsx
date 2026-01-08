@@ -62,7 +62,7 @@ export const Contact = () => {
         <div className="grid md:grid-cols-2 gap-12 bg-secondary/30 backdrop-blur-md p-8 md:p-12 rounded-3xl border border-white/5 shadow-2xl">
           <div className="space-y-8 flex flex-col justify-center">
             <h3 className="text-3xl font-bold text-white font-poppins">
-              Vamos a conectar
+              {translation.contact.form_title}
             </h3>
             <p className="text-gray-400 leading-relaxed text-lg">
               {translation.contact.desc}

@@ -16,7 +16,7 @@ export const Hero = () => {
           transition={{ duration: 1, ease: "easeOut" }}
           className="flex flex-col items-center"
         >
-          <span className="font-poppins text-accent font-semibold tracking-[0.2em] text-sm md:text-base uppercase mb-6 drop-shadow-[0_0_10px_rgba(168,85,247,0.5)]">
+          <span className="font-poppins mt-6 text-accent font-semibold tracking-[0.2em] text-sm md:text-base uppercase mb-6 drop-shadow-[0_0_10px_rgba(168,85,247,0.5)]">
             {translation.hero.greeting}
           </span>
 
@@ -27,25 +27,23 @@ export const Hero = () => {
           <div className="h-1.5 w-32 bg-linear-to-r from-accent to-accentHover my-8 rounded-full shadow-[0_0_20px_#a855f7]"></div>
 
           <h2 className="font-poppins text-2xl md:text-4xl text-gray-300 font-light max-w-2xl mx-auto leading-relaxed">
-            {translation.hero.role}{" "}
-            <span className="font-semibold text-white">{translation.hero.highlight}</span>
+            <span className="font-semibold text-white">{translation.hero.role}</span>
           </h2>
 
-          <p className="mt-8 text-gray-400 max-w-lg text-lg">
-            Desarrollo experiencias digitales modernas, combinando diseño visual
-            impactante con arquitectura de software robusta.
+          <p className="mt-8 text-gray-400 text-xl max-w-150">
+            {translation.hero.description}
           </p>
 
           <div className="mt-10 flex flex-col sm:flex-row gap-6">
             <a href="#portfolio" className="btn-neon">
-              Ver Proyectos
+              {translation.hero.portfolio_btn_txt}
             </a>
 
             <a
               href="#contact"
               className="btn-neon-outline flex items-center justify-center gap-2"
             >
-              Contactame
+              {translation.hero.contact_btn_txt}
             </a>
           </div>
         </motion.div>

@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { useLanguage } from "../context/LanguageContext";
+import { ColourfulBlurBackground } from "./ColourfulBlurBackground";
 
 interface Props {
   onComplete: () => void;
@@ -7,7 +9,8 @@ interface Props {
 
 export const LoadingScreen = ({ onComplete }: Props) => {
   const [text, setText] = useState("");
-  const fullText = "Welcome to my portfolio!";
+  const { translation } = useLanguage();
+  const fullText = translation.loading_screen.welcome_message;
 
   useEffect(() => {
     /* Typewriter effect */
@@ -19,12 +22,12 @@ export const LoadingScreen = ({ onComplete }: Props) => {
         clearInterval(interval);
         setTimeout(() => {
           onComplete();
-        }, 1500);
+        }, 2000);
       }
     }, 100);
 
     return () => clearInterval(interval);
-  }, [onComplete]);
+  }, [fullText, onComplete]);
 
   return (
     <motion.div
@@ -36,10 +39,9 @@ export const LoadingScreen = ({ onComplete }: Props) => {
         transition: { duration: 0.4, ease: "easeInOut" },
       }}
     >
-      <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-accent rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-accentHover rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob [animation-delay:2s]"></div>
+      <ColourfulBlurBackground />
       <div className="z-10 text-center">
-        <span className="font-poppins text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-linear-to-r from-accent to-accentHover">
+        <span className="font-poppins text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-linear-to-r from-accent to-accentHover whitespace-pre-wrap">
           {text}
           <span className="w-0.75 h-10 md:h-15 bg-white inline-block ml-1 animate-pulse align-middle"></span>
         </span>

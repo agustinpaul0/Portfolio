@@ -29,6 +29,9 @@ export interface EducationItem {
 }
 
 export interface Translation {
+  loading_screen: {
+    welcome_message: string;
+  };
   nav: {
     home: string;
     education: string;
@@ -38,7 +41,10 @@ export interface Translation {
   hero: {
     greeting: string;
     role: string;
-    highlight: string;
+    description: string;
+    portfolio_btn_txt: string;
+    cv_btn_txt: string;
+    contact_btn_txt: string;
   };
   education: {
     title: string;
@@ -52,6 +58,7 @@ export interface Translation {
   contact: {
     title: string;
     subtitle: string;
+    form_title: string;
     desc: string;
     name: string;
     email: string;
@@ -71,16 +78,22 @@ export interface Translation {
 
 export const resources: Record<"es" | "en", Translation> = {
   es: {
+    loading_screen: {
+      welcome_message: "¡Bienvenida/o! \n\n Hago cosas que funcionan (en mi máquina, al menos).",
+    },
     nav: {
-      home: "Inicio",
+      home: "Sobre mí",
       education: "Educación",
       showcase: "Portafolio",
       contact: "Contacto",
     },
     hero: {
-      greeting: "BIENVENIDO A MI PORTAFOLIO",
-      role: "Desarrollador",
-      highlight: "Full Stack",
+      greeting: "BIENVENIDA/O A MI PORTAFOLIO",
+      role: "Desarrollador Full Stack",
+      description: "Experto en análisis técnico y diseño de soluciones. Combino una sólida base en sistemas con tecnologías modernas para crear software eficiente, fiable y de alto rendimiento.",
+      portfolio_btn_txt: "Ver proyectos",
+      cv_btn_txt: "Descargar CV",
+      contact_btn_txt: "Contactarme",
     },
     education: {
       title: "Formación Académica",
@@ -94,6 +107,7 @@ export const resources: Record<"es" | "en", Translation> = {
     contact: {
       title: "Contacto",
       subtitle: "¿Listo para empezar?",
+      form_title: "¡Vamos a conectar!",
       desc: "Si tienes un proyecto en mente o simplemente quieres saludar, envíame un mensaje.",
       name: "Tu Nombre",
       email: "Tu Email",
@@ -171,16 +185,22 @@ export const resources: Record<"es" | "en", Translation> = {
     },
   },
   en: {
+    loading_screen: {
+      welcome_message: "Welcome! \n\n I make things that work. (On my machine, at least).",
+    },
     nav: {
-      home: "Home",
+      home: "About me",
       education: "Education",
       showcase: "Portfolio",
       contact: "Contact",
     },
     hero: {
       greeting: "WELCOME TO MY PORTFOLIO",
-      role: "Full Stack",
-      highlight: "Developer",
+      role: "Full Stack Developer",
+      description: "Expert in technical analysis and solution design. I combine a strong systems background with modern technologies to create efficient, reliable, and high-performance software.",
+      portfolio_btn_txt: "See projects",
+      cv_btn_txt: "Download CV",
+      contact_btn_txt: "Contact me",
     },
     education: {
       title: "Academic Background",
@@ -194,6 +214,7 @@ export const resources: Record<"es" | "en", Translation> = {
     contact: {
       title: "Get in Touch",
       subtitle: "Ready to start?",
+      form_title: "Let's connect!",
       desc: "If you have a project in mind or just want to say hi, send me a message.",
       name: "Your Name",
       email: "Your Email",

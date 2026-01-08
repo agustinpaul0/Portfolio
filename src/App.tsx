@@ -8,7 +8,7 @@ import { PortfolioShowcase } from "./sections/PortfolioShowcase";
 import { Contact } from "./sections/Contact";
 import { LoadingScreen } from "./components/LoadingScreen";
 import { Footer } from "./sections/Footer";
-import { GlobalBackground } from "./components/GlobalBackground";
+import { AppBackground } from "./components/AppBackground";
 
 const App = () => {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -26,10 +26,9 @@ const App = () => {
             <LoadingScreen key="loader" onComplete={() => setIsLoaded(true)} />
           )}
         </AnimatePresence>
-
         {isLoaded && (
           <>
-            <GlobalBackground />
+            <AppBackground />
             <Navbar />
             <main className="relative z-10 flex flex-col gap-0">
               <Hero />

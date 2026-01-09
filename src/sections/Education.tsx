@@ -20,7 +20,7 @@ export const Education = () => {
           {translation.data.education.map((item, index) => (
             <Reveal key={item.id} delay={index * 0.1} width="100%">
               <div className="group relative bg-secondary/30 backdrop-blur-md border border-white/5 rounded-2xl p-8 hover:bg-secondary/50 transition-all duration-300 hover:border-accent/30">
-                {/* Linea lateral decorativa */}
+                {/* Side line decoration */}
                 <div className="absolute left-0 top-8 bottom-8 w-1 bg-linear-to-b from-accent to-accentHover rounded-r-full opacity-50 group-hover:opacity-100 transition-opacity"></div>
 
                 <div className="flex flex-col md:flex-row md:items-start gap-6 pl-4">
@@ -41,7 +41,7 @@ export const Education = () => {
                     <h4 className="text-lg text-gray-300 mb-3">
                       {item.institution}
                     </h4>
-                    <p className="text-gray-400 text-sm leading-relaxed max-w-2xl">
+                    <p className="text-gray-400 text-md leading-relaxed max-w-2xl">
                       {item.desc}
                     </p>
                   </div>

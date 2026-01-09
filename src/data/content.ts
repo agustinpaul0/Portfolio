@@ -1,96 +1,96 @@
 import type { IconType } from "react-icons";
 import {
-  SiReact,
-  SiTypescript,
-  SiTailwindcss,
-  SiNodedotjs,
-  SiPostgresql,
-  SiGit,
-  SiDocker,
-  SiFigma,
+	SiReact,
+	SiTypescript,
+	SiTailwindcss,
+	SiNodedotjs,
+	SiPostgresql,
+	SiGit,
+	SiDocker,
+	SiFigma,
 } from "react-icons/si";
 
 export interface ProjectItem {
-  id: number;
-  title: string;
-  desc: string;
-  tech: string[];
-  image: string;
-  link: string;
+	id: number;
+	title: string;
+	desc: string;
+	tech: string[];
+	image: string;
+	link: string;
 }
 
 export interface CertificateItem {
-  id: number;
-  name: string;
-  issuer: string;
-  date: string;
-  image: string;
+	id: number;
+	name: string;
+	issuer: string;
+	date: string;
+	image: string;
 }
 
 export interface StackItem {
-  name: string;
-  level: string;
+	name: string;
+	level: string;
 	logo: IconType;
 }
 
 export interface EducationItem {
-  id: number;
-  degree: string;
-  institution: string;
-  year: string;
-  desc: string;
+	id: number;
+	degree: string;
+	institution: string;
+	year: string;
+	desc: string;
 }
 
 export interface Content {
-  loading_screen: {
-    welcome_message: string;
-  };
-  nav: {
-    home: string;
-    education: string;
-    showcase: string;
-    contact: string;
-  };
-  hero: {
-    greeting: string;
-    role: string;
-    description: string;
-    portfolio_btn_txt: string;
-    cv_btn_txt: string;
-    contact_btn_txt: string;
-  };
-  education: {
-    title: string;
-    subtitle: string;
-  };
-  portfolio_showcase: {
-    title: string;
-    subtitle: string;
-    tabs: {
-      projects: string;
-      stack: string;
-      certs: string;
-    };
-  };
-  contact: {
-    title: string;
-    subtitle: string;
-    form_title: string;
-    desc: string;
-    name: string;
-    email: string;
-    msg: string;
-    send: string;
-    sending: string;
-    success: string;
-    error: string;
-  };
-  data: {
-    projects: ProjectItem[];
-    stack: StackItem[];
-    certificates: CertificateItem[];
-    education: EducationItem[];
-  };
+	loading_screen: {
+		welcome_message: string;
+	};
+	nav: {
+		home: string;
+		education: string;
+		showcase: string;
+		contact: string;
+	};
+	hero: {
+		greeting: string;
+		role: string;
+		description: string;
+		portfolio_btn_txt: string;
+		cv_btn_txt: string;
+		contact_btn_txt: string;
+	};
+	education: {
+		title: string;
+		subtitle: string;
+	};
+	portfolio_showcase: {
+		title: string;
+		subtitle: string;
+		tabs: {
+			projects: string;
+			stack: string;
+			certs: string;
+		};
+	};
+	contact: {
+		title: string;
+		subtitle: string;
+		form_title: string;
+		desc: string;
+		name: string;
+		email: string;
+		msg: string;
+		send: string;
+		sending: string;
+		success: string;
+		error: string;
+	};
+	data: {
+		projects: ProjectItem[];
+		stack: StackItem[];
+		certificates: CertificateItem[];
+		education: EducationItem[];
+	};
 }
 
 export const data: Record<"es" | "en", Content> = {
@@ -106,7 +106,7 @@ export const data: Record<"es" | "en", Content> = {
 		},
 		hero: {
 			greeting: "Bienvenido/a a mi portafolio",
-			role: "Desarrollador Full Stack",
+			role: "Desarrollador Full-Stack",
 			description:
 				"Experto en análisis técnico y diseño de soluciones. Combino una sólida base en sistemas con tecnologías modernas para crear software eficiente, fiable y de alto rendimiento.",
 			portfolio_btn_txt: "Ver proyectos",
@@ -173,7 +173,7 @@ export const data: Record<"es" | "en", Content> = {
 			certificates: [
 				{
 					id: 1,
-					name: "Full Stack Developer",
+					name: "Full-Stack Developer",
 					issuer: "Coderhouse",
 					date: "2023",
 					image:
@@ -191,17 +191,17 @@ export const data: Record<"es" | "en", Content> = {
 			education: [
 				{
 					id: 1,
-					degree: "Ingeniería en Sistemas",
-					institution: "Universidad Tecnológica Nacional",
-					year: "2019 - Presente",
-					desc: "Formación sólida en algoritmos, estructuras de datos y arquitectura de software. Especialización en metodologías ágiles.",
+					degree: "Licenciatura en Ciencias de la Computación",
+					institution: "Universidad Nacional del Sur",
+					year: "2023 - Presente",
+					desc: "Formación en programación imperativa, orientada a objetos y lógica, con experiencia en Pascal, C, Java y Prolog. Conocimientos en estructuras de datos, algoritmos, patrones de diseño (incluyendo principios SOLID), desarrollo de interfaces gráficas y videojuegos 2D. Experiencia en sistemas operativos, Linux, manejo de memoria, threads y shell scripting. Capacitado en análisis y diseño de sistemas, elicitación de requerimientos, métodos de cómputo científico y estadística, con sólidas bases matemáticas y lógicas. Manejo de bases de datos relacionales con SQL, MySQL y PostgreSQL, incluyendo diseño de esquemas y normalización. Experiencia en proyectos individuales y grupales, trabajando de manera colaborativa mediante Git y GitHub para control de versiones y coordinación de equipos.",
 				},
 				{
 					id: 2,
-					degree: "Desarrollador Web Full Stack",
-					institution: "Coderhouse",
-					year: "2023",
-					desc: "Bootcamp intensivo (+300 horas) enfocado en MERN Stack (MongoDB, Express, React, Node.js) y desarrollo de proyectos prácticos.",
+					degree: "Desarrollador Full-Stack",
+					institution: "Autodidacta",
+					year: "2024 - Presente",
+					desc: "Desarrollo full-stack autodidacta enfocado en aplicaciones web modernas. Experiencia en construcción de APIs RESTful con autenticación JWT, contenerización con Docker y Docker Compose, y manejo de PostgreSQL. Desarrollo frontend con React, JavaScript, TypeScript y Tailwind CSS para crear aplicaciones SPA responsive. Conocimientos en protocolos de internet, seguridad del navegador, integración frontend-backend, diseño de endpoints y despliegue de aplicaciones en producción.",
 				},
 			],
 		},
@@ -285,7 +285,7 @@ export const data: Record<"es" | "en", Content> = {
 			certificates: [
 				{
 					id: 1,
-					name: "Full Stack Developer",
+					name: "Full-Stack Developer",
 					issuer: "Coderhouse",
 					date: "2023",
 					image:
@@ -303,17 +303,17 @@ export const data: Record<"es" | "en", Content> = {
 			education: [
 				{
 					id: 1,
-					degree: "Systems Engineering",
-					institution: "National Technological University",
-					year: "2019 - Present",
-					desc: "Strong background in algorithms, data structures, and software architecture. Specialization in agile methodologies.",
+					degree: "Bachelor's Degree in Computer Science",
+					institution: "Universidad Nacional del Sur",
+					year: "2023 - Present",
+					desc: "Training in imperative, object-oriented, and logic programming, with experience in Pascal, C, Java, and Prolog. Knowledge of data structures, algorithms, design patterns (including SOLID principles), GUI development, and 2D game development. Experience with operating systems, Linux, memory management, threads, and shell scripting. Skilled in systems analysis and design, requirements elicitation, scientific computing methods, and statistics, with strong mathematical and logical foundations. Proficient in relational database management with SQL, MySQL, and PostgreSQL, including schema design and normalization. Experience in individual and group projects, working collaboratively using Git and GitHub for version control and team coordination.",
 				},
 				{
 					id: 2,
-					degree: "Full Stack Web Developer",
-					institution: "Coderhouse",
-					year: "2023",
-					desc: "Intensive bootcamp (+300 hours) focused on MERN Stack (MongoDB, Express, React, Node.js) and practical project development.",
+					degree: "Full-Stack Developer",
+					institution: "Self-Taught",
+					year: "2024 - Present",
+					desc: "Self-taught full-stack development focused on modern web applications. Experience building RESTful APIs with JWT authentication, containerization with Docker and Docker Compose, and PostgreSQL management. Frontend development with React, JavaScript, TypeScript, and Tailwind CSS to create responsive SPA applications. Knowledge of internet protocols, browser security, frontend-backend integration, endpoint design, and production application deployment.",
 				},
 			],
 		},

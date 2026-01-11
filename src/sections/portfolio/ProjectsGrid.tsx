@@ -6,7 +6,7 @@ export const ProjectsGrid = ({ projects }: { projects: ProjectItem[] }) => {
 	return (
 		<div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
 			{projects.map((project, index) => (
-				<Reveal key={project.id} delay={index * 0.1}>
+				<Reveal key={project.id} delay={index * 0.2}>
 					<div className="group bg-secondary/20 backdrop-blur-md rounded-3xl overflow-hidden border border-white/5 hover:border-accent/30 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_10px_40px_-10px_rgba(168,85,247,0.15)]">
 						<div className="h-64 overflow-hidden relative">
 							<img

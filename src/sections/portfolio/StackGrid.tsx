@@ -3,7 +3,7 @@ import type { StackItem } from "../../data/content";
 
 export const StackGrid = ({ stack }: { stack: StackItem[] }) => {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-8 gap-6">
+    <div className="grid grid-cols-2 md:grid-cols-7 gap-6">
       {stack.map((item, idx) => {
 				const Icon = item.logo;
         return <Reveal key={idx} delay={idx * 0.05}>

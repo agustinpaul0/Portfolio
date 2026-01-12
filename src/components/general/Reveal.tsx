@@ -5,12 +5,14 @@ interface Props {
   children: React.ReactNode;
   width?: "fit-content" | "100%";
   delay?: number;
+  className?: string;
 }
 
 export const Reveal = ({
   children,
   width = "fit-content",
   delay = 0.25,
+  className = "",
 }: Props) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
@@ -23,7 +25,11 @@ export const Reveal = ({
   }, [isInView, mainControls]);
 
   return (
-    <div ref={ref} style={{ position: "relative", width, overflow: "visible" }}>
+    <div
+      ref={ref}
+      className={className}
+      style={{ position: "relative", width, overflow: "visible" }}
+    >
       <motion.div
         variants={{
           hidden: { opacity: 0, y: 50 },
@@ -32,6 +38,7 @@ export const Reveal = ({
         initial="hidden"
         animate={mainControls}
         transition={{ duration: 0.5, delay: delay, ease: "easeOut" }}
+        className="h-full"
       >
         {children}
       </motion.div>

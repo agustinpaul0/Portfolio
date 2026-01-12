@@ -21,8 +21,10 @@ export interface ProjectItem {
 	title: string;
 	desc: string;
 	tech: string[];
-	image: string;
-	link: string;
+	background_image: string;
+	link_btn_title: string;
+	link_url: string;
+	demo_video: string;
 }
 
 export interface StackItem {
@@ -67,7 +69,6 @@ export interface Content {
 		tabs: {
 			projects: string;
 			stack: string;
-			certs: string;
 		};
 	};
 	contact: {
@@ -120,7 +121,6 @@ export const data: Record<"es" | "en", Content> = {
 			tabs: {
 				projects: "Proyectos",
 				stack: "Tecnologías",
-				certs: "Certificaciones",
 			},
 		},
 		contact: {
@@ -140,21 +140,69 @@ export const data: Record<"es" | "en", Content> = {
 			projects: [
 				{
 					id: 1,
-					title: "Dashboard Financiero",
-					desc: "Plataforma de gestión de activos con gráficos en tiempo real y autenticación segura.",
-					tech: ["React", "TypeScript", "Tailwind", "Recharts"],
-					image:
-						"https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2670&auto=format&fit=crop",
-					link: "#",
+					title: "Sistema de Gestión de Stock",
+					desc: "Aplicación web full-stack orientada a comercios para la gestión de productos, ventas, clientes y transacciones. Incluye control de stock, registro de ingresos y gastos, panel de estadísticas y autenticación con roles y vistas diferenciadas según permisos. Backend desarrollado en Java con Quarkus y PostgreSQL, frontend en React con TypeScript y Tailwind CSS. Proyecto en proceso de migración y mejora continua.",
+					tech: [
+						"React",
+						"TypeScript",
+						"Tailwind CSS",
+						"Java",
+						"Quarkus",
+						"PostgreSQL",
+						"Docker",
+						"Shell Script",
+						"REST Integration",
+					],
+					background_image: "URL_IMAGEN_STOCK",
+					link_url: "URL_REPO_STOCK",
+					link_btn_title: "Ver repositorio",
+					demo_video: "",
 				},
 				{
 					id: 2,
-					title: "E-Commerce Tech",
-					desc: "Tienda online completa con carrito de compras, pasarela de pagos y panel de administración.",
-					tech: ["Next.js", "Stripe", "Zustand"],
-					image:
-						"https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?q=80&w=2606&auto=format&fit=crop",
-					link: "#",
+					title: "Super Mario Bros – Java Nativo desde Cero",
+					desc: "Videojuego 2D inspirado en Super Mario Bros desarrollado íntegramente en Java nativo, sin el uso de frameworks o motores de juego. Diseño de arquitectura orientada a objetos aplicando principios SOLID y Clean Code, junto con múltiples patrones de diseño. Implementación de concurrencia para el manejo del game loop, animaciones, entrada del usuario y lógica del juego. Persistencia de datos y ranking mediante Java Serializable y modelado del sistema con UML. Proyecto desarrollado de forma colaborativa, enfocado en robustez, mantenibilidad y escalabilidad del código.",
+					tech: [
+						"Java (Native)",
+						"OOP",
+						"Concurrency",
+						"Design Patterns",
+						"SOLID",
+						"Clean Code",
+						"UML",
+					],
+					background_image: "URL_IMAGEN_MARIO",
+					link_url: "URL_REPO_MARIO",
+					link_btn_title: "Ver repositorio",
+					demo_video: "",
+				},
+				{
+					id: 3,
+					title: "Streamflix – Clon de Netflix",
+					desc: "Single Page Application inspirada en Netflix, desarrollada con React, TypeScript y Tailwind CSS. Implementa exploración de contenido, búsqueda avanzada, sistema de favoritos y flujo de autenticación utilizando tokens de sesión de TMDB. Optimización de rendimiento mediante lazy loading y React Suspense. Aplicación mobile-first desplegada en Vercel.",
+					tech: [
+						"React",
+						"TypeScript",
+						"Tailwind CSS",
+						"Context API",
+						"React Router",
+						"TMDB API",
+						"Vercel",
+					],
+					background_image: "URL_IMAGEN_STREAMFLIX",
+					link_url: "URL_DEPLOY_STREAMFLIX",
+					link_btn_title: "Ver repositorio",
+					demo_video: "",
+				},
+				{
+					id: 4,
+					title: "Aplicación Web React + Prolog",
+					desc: "Aplicación web que integra un frontend desarrollado en React con un motor lógico implementado en Prolog. El proyecto explora la resolución de problemas mediante programación declarativa y razonamiento basado en reglas, combinando paradigmas imperativos y lógicos. Incluye documentación técnica detallada en el repositorio.",
+					tech: ["React", "JavaScript", "Prolog", "Logic Programming"],
+					background_image: "URL_IMAGEN_REACT_PROLOG",
+					link_url: "URL_REPO_REACT_PROLOG",
+					link_btn_title: "Ver repositorio",
+					demo_video: "",
 				},
 			],
 			stack: [
@@ -193,7 +241,7 @@ export const data: Record<"es" | "en", Content> = {
 					degree: "Inglés – Nivel Avanzado (C1)",
 					institution: "Cambridge Assessment English",
 					year: "2011 - Presente",
-					desc: "Formación continua en lengua inglesa durante más de 10 años. Nivel avanzado certificado por Cambridge Assessment English: Advanced (CAE – C1), con certificación Cambridge B2 First Certificate For Schools obtenida previamente. Competencia profesional para la comunicación oral y escrita en contextos técnicos, lectura y comprensión de documentación especializada, y participación en entornos de trabajo internacionales.",
+					desc: "Certificación Cambridge Advanced nivel C1 otorgada por Cambridge Assessment English, complementada con Cambridge First Certificate for Schools nivel B2. Competencia profesional en comunicación técnica oral y escrita, capacidad para interpretar documentación especializada en el ámbito tecnológico y colaborar eficazmente en entornos de trabajo internacionales. Más de 10 años de formación continua en lengua inglesa.",
 				},
 			],
 		},
@@ -227,7 +275,6 @@ export const data: Record<"es" | "en", Content> = {
 			tabs: {
 				projects: "Projects",
 				stack: "Tech Stack",
-				certs: "Certifications",
 			},
 		},
 		contact: {
@@ -247,21 +294,74 @@ export const data: Record<"es" | "en", Content> = {
 			projects: [
 				{
 					id: 1,
-					title: "Finance Dashboard",
-					desc: "Asset management platform with real-time charts and secure authentication.",
-					tech: ["React", "TypeScript", "Tailwind", "Recharts"],
-					image:
-						"https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2670&auto=format&fit=crop",
-					link: "#",
+					title: "Stock Management System",
+					desc: "Full-stack web application oriented to retail businesses for managing products, sales, customers, and transactions. Includes inventory control, income and expense tracking, statistics dashboard, and authentication with role-based differentiated views and permissions. Backend developed in Java with Quarkus and PostgreSQL, frontend in React with TypeScript and Tailwind CSS. Project currently undergoing migration and continuous improvement.",
+					tech: [
+						"React",
+						"TypeScript",
+						"Tailwind CSS",
+						"Java",
+						"Quarkus",
+						"PostgreSQL",
+						"Docker",
+						"Shell Script",
+						"REST Integration",
+					],
+					background_image: "URL_IMAGE_STOCK",
+					link_url: "URL_REPO_STOCK",
+					link_btn_title: "View repository",
+					demo_video: "",
 				},
 				{
 					id: 2,
-					title: "Tech E-Commerce",
-					desc: "Full online store with shopping cart, payment gateway, and admin dashboard.",
-					tech: ["Next.js", "Stripe", "Zustand"],
-					image:
-						"https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?q=80&w=2606&auto=format&fit=crop",
-					link: "#",
+					title: "Super Mario Bros – Pure Native Java from Scratch",
+					desc: "2D video game inspired by Super Mario Bros developed entirely in pure native Java, without using frameworks or game engines. Object-oriented architecture design applying SOLID principles and Clean Code, along with multiple design patterns. Concurrency implementation for handling the game loop, animations, user input, and game logic. Data persistence and ranking system using Java Serializable and system modeling with UML. Project developed collaboratively, focused on code robustness, maintainability, and scalability.",
+					tech: [
+						"Java (Native)",
+						"OOP",
+						"Concurrency",
+						"Design Patterns",
+						"SOLID",
+						"Clean Code",
+						"UML",
+					],
+					background_image: "URL_IMAGE_MARIO",
+					link_url: "URL_REPO_MARIO",
+					link_btn_title: "View repository",
+					demo_video: "",
+				},
+				{
+					id: 3,
+					title: "Streamflix – Netflix Clone",
+					desc: "Single Page Application inspired by Netflix, developed with React, TypeScript, and Tailwind CSS. Implements content browsing, advanced search, favorites system, and authentication flow using TMDB session tokens. Performance optimization through lazy loading and React Suspense. Mobile-first application deployed on Vercel.",
+					tech: [
+						"React",
+						"TypeScript",
+						"Tailwind CSS",
+						"Context API",
+						"React Router",
+						"TMDB API",
+						"Vercel",
+					],
+					background_image: "URL_IMAGE_STREAMFLIX",
+					link_url: "URL_DEPLOY_STREAMFLIX",
+					link_btn_title: "View repository",
+					demo_video: "",
+				},
+				{
+					id: 4,
+					title: "React + Prolog Web Application",
+					desc: "Web application integrating a React frontend with a logic engine implemented in Prolog. The project explores problem-solving through declarative programming and rule-based reasoning, combining imperative and logic paradigms. Includes detailed technical documentation in the repository.",
+					tech: [
+						"React",
+						"JavaScript",
+						"Prolog",
+						"Logic Programming",
+					],
+					background_image: "URL_IMAGE_REACT_PROLOG",
+					link_url: "URL_REPO_REACT_PROLOG",
+					link_btn_title: "View repository",
+					demo_video: "",
 				},
 			],
 			stack: [
@@ -300,7 +400,7 @@ export const data: Record<"es" | "en", Content> = {
 					degree: "English – Advanced Level (C1)",
 					institution: "Cambridge Assessment English",
 					year: "2011 - Present",
-					desc: "Continuous English language education for over 10 years. Advanced proficiency certified by Cambridge Assessment English: Advanced (CAE – C1), with Cambridge B2 First Certificate for Schools certification obtained previously. Professional competence in written and spoken communication within technical contexts, including reading and understanding technical documentation and collaborating in international work environments.",
+					desc: "Cambridge Advanced C1 certification awarded by Cambridge Assessment English, complemented by Cambridge First Certificate for Schools B2 level. Professional competence in technical oral and written communication, ability to interpret specialized documentation in the technology field, and effective collaboration in international work environments. Over 10 years of continuous English language training.",
 				},
 			],
 		},

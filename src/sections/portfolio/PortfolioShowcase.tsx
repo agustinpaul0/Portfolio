@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { useLanguage } from "../../context/LanguageContext";
 import { Reveal } from "../../components/general/Reveal";
-import { Layers, Award, FolderGit2 } from "lucide-react";
+import { Layers, FolderCode } from "lucide-react";
 import { TabsNav, type TabType, type Tab } from "./TabsNav";
 import { ProjectsGrid } from "./ProjectsGrid";
 import { StackGrid } from "./StackGrid";
-import { CertsGrid } from "./CertsGrid";
 import { SectionHeading } from "../../components/general/SectionHeading";
 
 export const PortfolioShowcase = () => {
@@ -16,17 +15,12 @@ export const PortfolioShowcase = () => {
 		{
 			id: "projects",
 			label: translation.portfolio_showcase.tabs.projects,
-			icon: FolderGit2,
+			icon: FolderCode,
 		},
 		{
 			id: "stack",
 			label: translation.portfolio_showcase.tabs.stack,
 			icon: Layers,
-		},
-		{
-			id: "certs",
-			label: translation.portfolio_showcase.tabs.certs,
-			icon: Award,
 		},
 	];
 
@@ -55,10 +49,6 @@ export const PortfolioShowcase = () => {
 
 					{activeTab === "stack" && (
 						<StackGrid stack={translation.data.stack} />
-					)}
-
-					{activeTab === "certs" && (
-						<CertsGrid certs={translation.data.certificates} />
 					)}
 				</div>
 			</div>

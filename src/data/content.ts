@@ -25,14 +25,6 @@ export interface ProjectItem {
 	link: string;
 }
 
-export interface CertificateItem {
-	id: number;
-	name: string;
-	issuer: string;
-	date: string;
-	image: string;
-}
-
 export interface StackItem {
 	name: string;
 	level: string;
@@ -94,7 +86,6 @@ export interface Content {
 	data: {
 		projects: ProjectItem[];
 		stack: StackItem[];
-		certificates: CertificateItem[];
 		education: EducationItem[];
 	};
 }
@@ -182,24 +173,6 @@ export const data: Record<"es" | "en", Content> = {
 				{ name: "Figma", level: "Básico", logo: SiFigma },
 				{ name: "Linux", level: "Intermedio", logo: SiLinux },
 			],
-			certificates: [
-				{
-					id: 1,
-					name: "Full-Stack Developer",
-					issuer: "Coderhouse",
-					date: "2023",
-					image:
-						"https://images.unsplash.com/photo-1589330694653-4a8b243e3d27?q=80&w=2670&auto=format&fit=crop",
-				},
-				{
-					id: 2,
-					name: "React Js Advanced",
-					issuer: "Udemy",
-					date: "2022",
-					image:
-						"https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2670&auto=format&fit=crop",
-				},
-			],
 			education: [
 				{
 					id: 1,
@@ -214,6 +187,13 @@ export const data: Record<"es" | "en", Content> = {
 					institution: "Autodidacta",
 					year: "2023 - Presente",
 					desc: "Desarrollo full-stack autodidacta enfocado en aplicaciones web modernas. Experiencia en construcción de APIs RESTful con autenticación JWT, contenerización con Docker y Docker Compose, y manejo de PostgreSQL. Desarrollo frontend con React, JavaScript, TypeScript y Tailwind CSS para crear aplicaciones SPA responsive. Conocimientos en protocolos de internet, seguridad del navegador, integración frontend-backend, diseño de endpoints y despliegue de aplicaciones en producción.",
+				},
+				{
+					id: 3,
+					degree: "Inglés – Nivel Avanzado (C1)",
+					institution: "Cambridge Assessment English",
+					year: "2011 - Presente",
+					desc: "Formación continua en lengua inglesa durante más de 10 años. Nivel avanzado certificado por Cambridge Assessment English: Advanced (CAE – C1), con certificación Cambridge B2 First Certificate For Schools obtenida previamente. Competencia profesional para la comunicación oral y escrita en contextos técnicos, lectura y comprensión de documentación especializada, y participación en entornos de trabajo internacionales.",
 				},
 			],
 		},
@@ -300,25 +280,6 @@ export const data: Record<"es" | "en", Content> = {
 				{ name: "Figma", level: "Basic", logo: SiFigma },
 				{ name: "Linux", level: "Intermediate", logo: SiLinux },
 			],
-
-			certificates: [
-				{
-					id: 1,
-					name: "Full-Stack Developer",
-					issuer: "Coderhouse",
-					date: "2023",
-					image:
-						"https://images.unsplash.com/photo-1589330694653-4a8b243e3d27?q=80&w=2670&auto=format&fit=crop",
-				},
-				{
-					id: 2,
-					name: "React Js Advanced",
-					issuer: "Udemy",
-					date: "2022",
-					image:
-						"https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2670&auto=format&fit=crop",
-				},
-			],
 			education: [
 				{
 					id: 1,
@@ -333,6 +294,13 @@ export const data: Record<"es" | "en", Content> = {
 					institution: "Self-Taught",
 					year: "2023 - Present",
 					desc: "Self-taught full-stack development focused on modern web applications. Experience building RESTful APIs with JWT authentication, containerization with Docker and Docker Compose, and PostgreSQL management. Frontend development with React, JavaScript, TypeScript, and Tailwind CSS to create responsive SPA applications. Knowledge of internet protocols, browser security, frontend-backend integration, endpoint design, and production application deployment.",
+				},
+				{
+					id: 3,
+					degree: "English – Advanced Level (C1)",
+					institution: "Cambridge Assessment English",
+					year: "2011 - Present",
+					desc: "Continuous English language education for over 10 years. Advanced proficiency certified by Cambridge Assessment English: Advanced (CAE – C1), with Cambridge B2 First Certificate for Schools certification obtained previously. Professional competence in written and spoken communication within technical contexts, including reading and understanding technical documentation and collaborating in international work environments.",
 				},
 			],
 		},

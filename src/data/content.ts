@@ -153,10 +153,10 @@ export const data: Record<"es" | "en", Content> = {
 						"Shell Script",
 						"REST Integration",
 					],
-					background_image: "stock-app-banner.png",
+					background_image: "GreatPhonesBB-banner.jpeg",
 					link_url: "https://github.com/agustinpaul0/",
 					link_btn_title: "Ver repositorio",
-					demo_video: "",
+					demo_video: "/GreatPhonesBB.mp4",
 				},
 				{
 					id: 2,
@@ -202,7 +202,7 @@ export const data: Record<"es" | "en", Content> = {
 					background_image: "m2-blocks-banner.jpeg",
 					link_url: "https://github.com/agustinpaul0/M2-Blocks",
 					link_btn_title: "Ver repositorio",
-					demo_video: "/M2-Blocks.mp4",
+					demo_video: "/m2blocks.mp4",
 				},
 			],
 			stack: [
@@ -307,10 +307,10 @@ export const data: Record<"es" | "en", Content> = {
 						"Shell Script",
 						"REST Integration",
 					],
-					background_image: "stock-app-banner.png",
+					background_image: "GreatPhonesBB-banner.jpeg",
 					link_url: "https://github.com/agustinpaul0/",
 					link_btn_title: "View repository",
-					demo_video: "",
+					demo_video: "/GreatPhonesBB.mp4",
 				},
 				{
 					id: 2,
@@ -361,7 +361,7 @@ export const data: Record<"es" | "en", Content> = {
 					background_image: "m2-blocks-banner.jpeg",
 					link_url: "https://github.com/agustinpaul0/M2-Blocks",
 					link_btn_title: "View repository",
-					demo_video: "/M2-Blocks.mp4",
+					demo_video: "/m2blocks.mp4",
 				},
 			],
 			stack: [

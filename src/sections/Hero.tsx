@@ -8,7 +8,7 @@ export const Hero = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-dvh flex items-center justify-center overflow-hidden pt-28 md:pt-0"
     >
       <div className="container mx-auto px-6 relative z-10 text-center">
         <motion.div

@@ -17,6 +17,7 @@ export const Navbar = () => {
   const navs = [
     { name: translation.nav.home, href: "#hero" },
     { name: translation.nav.education, href: "#education" },
+    { name: translation.nav.experience, href: "#experience" },
     { name: translation.nav.showcase, href: "#portfolio" },
     { name: translation.nav.contact, href: "#contact" },
   ];

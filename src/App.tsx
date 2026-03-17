@@ -4,6 +4,7 @@ import { LanguageProvider } from "./context/LanguageContext";
 import { Navbar } from "./layout/Navbar";
 import { Hero } from "./sections/Hero";
 import { Education } from "./sections/Education";
+import { Experience } from "./sections/Experience";
 import { PortfolioShowcase } from "./sections/portfolio/PortfolioShowcase";
 import { Contact } from "./sections/Contact";
 import { LoadingScreen } from "./components/general/LoadingScreen";
@@ -33,6 +34,7 @@ const App = () => {
             <main className="relative z-10 flex flex-col gap-0">
               <Hero />
               <Education />
+              <Experience />
               <PortfolioShowcase />
               <Contact />
             </main>

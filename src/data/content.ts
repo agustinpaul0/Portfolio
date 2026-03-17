@@ -47,6 +47,7 @@ export interface Content {
 	};
 	nav: {
 		home: string;
+		experience: string;
 		education: string;
 		showcase: string;
 		contact: string;
@@ -60,6 +61,10 @@ export interface Content {
 		contact_btn_txt: string;
 	};
 	education: {
+		title: string;
+		subtitle: string;
+	};
+	experience: {
 		title: string;
 		subtitle: string;
 	};
@@ -88,7 +93,17 @@ export interface Content {
 		projects: ProjectItem[];
 		stack: StackItem[];
 		education: EducationItem[];
+		experience: ExperienceItem[];
 	};
+}
+
+export interface ExperienceItem {
+	id: number;
+	role: string;
+	company: string;
+	period: string;
+	desc: string;
+	tech: string[];
 }
 
 export const data: Record<"es" | "en", Content> = {
@@ -98,6 +113,7 @@ export const data: Record<"es" | "en", Content> = {
 		},
 		nav: {
 			home: "Sobre mí",
+			experience: "Experiencia",
 			education: "Educación",
 			showcase: "Portafolio",
 			contact: "Contacto",
@@ -114,6 +130,10 @@ export const data: Record<"es" | "en", Content> = {
 		education: {
 			title: "Formación Académica",
 			subtitle: "Estudios",
+		},
+		experience: {
+			title: "Experiencia Profesional",
+			subtitle: "Trayectoria laboral",
 		},
 		portfolio_showcase: {
 			title: "Portafolio",
@@ -244,6 +264,39 @@ export const data: Record<"es" | "en", Content> = {
 					desc: "Certificación Cambridge Advanced nivel C1 otorgada por Cambridge Assessment English, complementada con Cambridge First Certificate for Schools nivel B2. Competencia profesional en comunicación técnica oral y escrita, capacidad para interpretar documentación especializada en el ámbito tecnológico y colaborar eficazmente en entornos de trabajo internacionales. Más de 10 años de formación continua en lengua inglesa.",
 				},
 			],
+			experience: [
+				{
+					id: 1,
+					role: "Desarrollador Full-Stack (Contractor)",
+					company: "WeDevelop (Robotic Crew)",
+					period: "2026 - Presente",
+					desc: "Desarrollo de aplicaciones web y mobile en entornos productivos para diversos clientes, trabajando bajo modalidad contractor en equipos distribuidos. Participación en el diseño e implementación de arquitecturas modernas basadas en SSR y CSR con Next.js, desarrollo de APIs escalables con GraphQL y Node.js, e integración completa frontend-backend. Experiencia en contenerización de servicios utilizando Docker y Docker Compose para entornos consistentes de desarrollo y despliegue. Enfoque en performance, mantenibilidad y experiencia de usuario (UX/UI), colaborando en entornos ágiles con equipos distribuidos.",
+					tech: [
+						"Next.js",
+						"React",
+						"TypeScript",
+						"Tailwind CSS",
+						"Node.js",
+						"Express.js",
+						"GraphQL",
+						"Apollo Server",
+						"Apollo Client",
+						"PostgreSQL",
+						"OpenAPI",
+						"Zod",
+						"Zustand",
+						"React Native",
+						"Android Studio",
+						"Firebase",
+						"Google Cloud",
+						"Docker",
+						"Docker Compose",
+						"Figma",
+						"SSR / CSR",
+						"UX/UI",
+					],
+				},
+			],
 		},
 	},
 	en: {
@@ -252,6 +305,7 @@ export const data: Record<"es" | "en", Content> = {
 		},
 		nav: {
 			home: "About me",
+			experience: "Experience",
 			education: "Education",
 			showcase: "Portfolio",
 			contact: "Contact",
@@ -268,6 +322,10 @@ export const data: Record<"es" | "en", Content> = {
 		education: {
 			title: "Academic Background",
 			subtitle: "Studies",
+		},
+		experience: {
+			title: "Professional Experience",
+			subtitle: "Career path",
 		},
 		portfolio_showcase: {
 			title: "Portfolio",
@@ -401,6 +459,39 @@ export const data: Record<"es" | "en", Content> = {
 					institution: "Cambridge Assessment English",
 					year: "2011 - Present",
 					desc: "Cambridge Advanced C1 certification awarded by Cambridge Assessment English, complemented by Cambridge First Certificate for Schools B2 level. Professional competence in technical oral and written communication, ability to interpret specialized documentation in the technology field, and effective collaboration in international work environments. Over 10 years of continuous English language training.",
+				},
+			],
+			experience: [
+				{
+					id: 1,
+					role: "Full Stack Developer (Contractor)",
+					company: "WeDevelop (Robotic Crew)",
+					period: "2026 - Present",
+					desc: "Working as a Full Stack Developer contractor on scalable web and mobile applications for different clients. Involved in designing and implementing modern architectures using SSR and CSR with Next.js, building robust GraphQL APIs with Node.js, and handling full frontend-backend integration. Experienced in containerizing services using Docker and Docker Compose to ensure consistent development and deployment environments. Focused on performance, maintainability, and user experience (UX/UI) within distributed agile teams.",
+					tech: [
+						"Next.js",
+						"React",
+						"TypeScript",
+						"Tailwind CSS",
+						"Node.js",
+						"Express.js",
+						"GraphQL",
+						"Apollo Server",
+						"Apollo Client",
+						"PostgreSQL",
+						"OpenAPI",
+						"Zod",
+						"Zustand",
+						"React Native",
+						"Android Studio",
+						"Firebase",
+						"Google Cloud",
+						"Docker",
+						"Docker Compose",
+						"Figma",
+						"SSR / CSR",
+						"UX/UI",
+					],
 				},
 			],
 		},

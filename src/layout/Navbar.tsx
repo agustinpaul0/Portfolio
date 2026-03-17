@@ -87,39 +87,41 @@ export const Navbar = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsOpen(false)}
-              className="fixed inset-0 bg-black/60 z-90 md:hidden"
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-90 md:hidden"
             />
             <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
-              className="md:hidden absolute top-[70px] left-0 w-full bg-secondary border-b border-accent/30 z-100 shadow-2xl"
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+              className="md:hidden fixed top-0 right-0 h-screen w-[75%] max-w-sm bg-primary border-l border-accent z-100 shadow-2xl flex flex-col pt-24"
             >
-              <div className="container mx-auto px-6 py-8 flex flex-col gap-6">
-                <div className="flex flex-col gap-2">
+              <div className="flex flex-col h-full p-8">
+                <div className="flex flex-col gap-6">
                   {navs.map((link, idx) => (
                     <motion.a
                       key={link.name}
-                      initial={{ opacity: 0, x: -10 }}
+                      initial={{ opacity: 0, x: 20 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: idx * 0.05 }}
+                      transition={{ delay: idx * 0.05 + 0.2 }}
                       href={link.href}
                       onClick={() => setIsOpen(false)}
-                      className="text-xl text-gray-300 hover:text-accent font-semibold py-4 transition-colors border-b border-white/5 last:border-none flex justify-between items-center group"
+                      className="text-2xl text-gray-400 hover:text-accent font-medium transition-colors py-2"
                     >
                       {link.name}
-                      <span className="text-accent opacity-0 group-hover:opacity-100 transition-opacity">→</span>
                     </motion.a>
                   ))}
                 </div>
 
-                <div className="pt-4 flex items-center justify-between border-t border-white/5">
-                  <span className="text-gray-400 text-xs font-bold uppercase tracking-widest">Language</span>
-                  <div className="p-1.5 bg-primary rounded-xl border border-white/10">
-                    <LanguageToggle />
-                  </div>
-                </div>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.5 }}
+                  className="mt-auto pt-8 border-t border-white/10 flex items-center justify-between"
+                >
+                  <span className="text-gray-400 text-sm font-medium">Language</span>
+                  <LanguageToggle />
+                </motion.div>
               </div>
             </motion.div>
           </>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "../../context/LanguageContext";
 import { Reveal } from "../../components/general/Reveal";
 import { Layers, FolderCode } from "lucide-react";
@@ -42,14 +43,24 @@ export const PortfolioShowcase = () => {
 					</Reveal>
 				</div>
 
-				<div className="min-h-100">
-					{activeTab === "projects" && (
-						<ProjectsGrid projects={translation.data.projects} />
-					)}
+				<div className="min-h-[400px] relative">
+					<AnimatePresence mode="wait">
+						<motion.div
+							key={activeTab}
+							initial={{ opacity: 0, y: 20 }}
+							animate={{ opacity: 1, y: 0 }}
+							exit={{ opacity: 0, y: -20 }}
+							transition={{ duration: 0.3 }}
+						>
+							{activeTab === "projects" && (
+								<ProjectsGrid projects={translation.data.projects} />
+							)}
 
-					{activeTab === "stack" && (
-						<StackGrid stack={translation.data.stack} />
-					)}
+							{activeTab === "stack" && (
+								<StackGrid stack={translation.data.stack} />
+							)}
+						</motion.div>
+					</AnimatePresence>
 				</div>
 			</div>
 		</section>

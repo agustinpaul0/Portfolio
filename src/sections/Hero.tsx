@@ -21,30 +21,30 @@ export const Hero = () => {
             {translation.hero.greeting}
           </span>
 
-          <h1 className="font-poppins font-black text-6xl md:text-8xl lg:text-9xl tracking-tighter text-white mb-4 leading-[0.9]">
-            PAUL<span className="text-gradient ml-8">AGUSTIN</span>
+          <h1 className="font-poppins font-black text-5xl md:text-8xl lg:text-9xl tracking-tighter text-white mb-4 leading-tight md:leading-[0.9]">
+            PAUL<span className="text-gradient md:ml-8 block md:inline">AGUSTIN</span>
           </h1>
 
-          <div className="h-1.5 w-32 bg-linear-to-r from-accent to-accentHover my-8 rounded-full shadow-[0_0_20px_#a855f7]"></div>
+          <div className="h-1.5 w-24 md:w-32 bg-linear-to-r from-accent to-accentHover my-6 md:my-8 rounded-full shadow-[0_0_20px_#a855f7]"></div>
 
-          <h2 className="font-poppins text-2xl md:text-5xl text-gray-300 font-light max-w-2xl mx-auto leading-relaxed">
+          <h2 className="font-poppins text-xl md:text-5xl text-gray-300 font-light max-w-2xl mx-auto leading-relaxed">
             <span className="font-semibold text-white">
 							{translation.hero.role}
 						</span>
           </h2>
 
-          <p className="mt-8 text-gray-400 text-xl max-w-150">
+          <p className="mt-6 md:mt-8 text-gray-400 text-lg md:text-xl max-w-2xl px-4 md:px-0">
             {translation.hero.description}
           </p>
 
-          <div className="mt-10 flex flex-col sm:flex-row gap-6 text-lg">
-            <a href="#portfolio" className="btn-neon">
+          <div className="mt-8 md:mt-10 flex flex-col sm:flex-row flex-wrap justify-center gap-4 md:gap-6 text-base md:text-lg w-full px-6 sm:px-0">
+            <a href="#portfolio" className="btn-neon w-full sm:w-auto">
               {translation.hero.portfolio_btn_txt}
             </a>
-            <a href="#contact" className="btn-neon-alt">
+            <a href="#contact" className="btn-neon-alt w-full sm:w-auto">
               {translation.hero.contact_btn_txt}
             </a>
-            <a href={cvFile} download className="btn-neon-outline flex items-center justify-center gap-2">
+            <a href={cvFile} download className="btn-neon-outline flex items-center justify-center gap-2 w-full sm:w-auto">
               {translation.hero.cv_btn_txt}
             </a>
           </div>

@@ -19,29 +19,28 @@ export const Education = () => {
         <div className="space-y-8">
           {translation.data.education.map((item, index) => (
             <Reveal key={item.id} delay={index * 0.1} width="100%">
-              <div className="group relative bg-secondary/30 backdrop-blur-md border border-white/5 rounded-2xl p-8 hover:bg-secondary/50 transition-all duration-300 hover:border-accent/30">
-                {/* Side line decoration */}
+              <div className="group relative bg-secondary/30 backdrop-blur-md border border-white/5 rounded-2xl p-6 md:p-8 hover:bg-secondary/50 transition-all duration-300 hover:border-accent/30">
                 <div className="absolute left-0 top-8 bottom-8 w-1 bg-linear-to-b from-accent to-accentHover rounded-r-full opacity-50 group-hover:opacity-100 transition-opacity"></div>
 
-                <div className="flex flex-col md:flex-row md:items-start gap-6 pl-4">
-                  <div className="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center text-accent shrink-0 group-hover:scale-110 transition-transform">
-                    <GraduationCap size={24} />
+                <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-6">
+                  <div className="w-10 h-10 md:w-12 md:h-12 bg-white/5 rounded-full flex items-center justify-center text-accent shrink-0 group-hover:scale-110 transition-transform">
+                    <GraduationCap size={20} className="md:w-6 md:h-6" />
                   </div>
 
                   <div className="flex-1">
-                    <div className="flex flex-col md:flex-row md:justify-between md:items-center mb-2">
-                      <h3 className="text-xl font-bold text-white font-poppins">
+                    <div className="flex flex-col md:flex-row md:justify-between md:items-center mb-1 md:mb-2">
+                      <h3 className="text-lg md:text-xl font-bold text-white font-poppins">
                         {item.degree}
                       </h3>
-                      <div className="flex items-center gap-2 text-sm text-accent mt-1 md:mt-0 font-medium">
-                        <Calendar size={14} />
+                      <div className="flex items-center gap-2 text-xs md:text-sm text-accent mt-0.5 md:mt-0 font-medium whitespace-nowrap">
+                        <Calendar size={12} className="md:w-[14px] md:h-[14px]" />
                         {item.year}
                       </div>
                     </div>
-                    <h4 className="text-lg text-gray-300 mb-3">
+                    <h4 className="text-base md:text-lg text-gray-300 mb-2 md:mb-3">
                       {item.institution}
                     </h4>
-                    <p className="text-gray-400 text-md leading-relaxed max-w-2xl">
+                    <p className="text-gray-400 text-sm md:text-md leading-relaxed max-w-2xl">
                       {item.desc}
                     </p>
                   </div>

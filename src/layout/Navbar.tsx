@@ -95,17 +95,17 @@ export const Navbar = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsOpen(false)}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-90 md:hidden"
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-90 md:hidden touch-none"
             />
             <motion.div
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "tween", duration: 0.3, ease: "easeInOut" }}
-              className="md:hidden fixed top-0 right-0 h-screen w-full sm:w-[75%] max-w-sm bg-primary border-l border-accent z-100 shadow-2xl flex flex-col"
+              className="md:hidden fixed top-0 right-0 h-screen w-full sm:w-[75%] max-w-sm bg-primary border-l border-accent z-100 shadow-2xl flex flex-col overscroll-contain"
             >
               <div className="flex flex-col h-full p-8 pt-24">
-                <div className="flex flex-col gap-5">
+                <div className="flex flex-col gap-4">
                   {navs.map((link, idx) => (
                     <motion.a
                       key={link.name}
@@ -114,7 +114,7 @@ export const Navbar = () => {
                       transition={{ delay: idx * 0.05 + 0.1 }}
                       href={link.href}
                       onClick={() => setIsOpen(false)}
-                      className="text-xl text-gray-400 hover:text-accent font-medium transition-colors"
+                      className="text-lg text-gray-400 hover:text-accent font-medium transition-colors py-1.5"
                     >
                       {link.name}
                     </motion.a>
@@ -127,7 +127,7 @@ export const Navbar = () => {
                   transition={{ delay: 0.4 }}
                   className="mt-auto pb-10 pt-8 border-t border-white/10 flex items-center justify-between"
                 >
-                  <span className="text-gray-400 text-sm font-medium">Language</span>
+                  <span className="text-gray-400 text-xs font-semibold uppercase tracking-wider">Language</span>
                   <LanguageToggle />
                 </motion.div>
               </div>

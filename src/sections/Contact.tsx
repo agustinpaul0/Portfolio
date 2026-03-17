@@ -48,7 +48,6 @@ export const Contact = () => {
 						subtitle={translation.contact.subtitle} 
 					/>
 					<div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 bg-secondary/20 backdrop-blur-md p-5 md:p-8 rounded-2xl md:rounded-3xl border border-white/5 shadow-2xl mx-2 sm:mx-0">
-						{/* INFO + ICONS */}
 						<div className="space-y-8 flex flex-col justify-center">
 							<h3 className="text-3xl font-bold text-white font-poppins">
 								{translation.contact.form_title}
@@ -88,7 +87,6 @@ export const Contact = () => {
 							</div>
 						</div>
 
-          	{/* FORM */}
 						<form onSubmit={handleSubmit} className="space-y-5">
 							<div className="space-y-5">
 								<input

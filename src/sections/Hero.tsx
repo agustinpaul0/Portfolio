@@ -8,7 +8,7 @@ export const Hero = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-dvh flex items-center justify-center overflow-hidden pt-28 md:pt-0"
+      className="relative min-h-dvh flex items-center justify-center overflow-hidden pt-36 md:pt-0"
     >
       <div className="container mx-auto px-6 relative z-10 text-center">
         <motion.div
@@ -17,23 +17,23 @@ export const Hero = () => {
           transition={{ duration: 1, ease: "easeOut" }}
           className="flex flex-col items-center"
         >
-          <span className="font-poppins mt-6 text-accent font-semibold tracking-[0.2em] text-sm md:text-base uppercase mb-6 drop-shadow-[0_0_10px_rgba(168,85,247,0.5)]">
+          <span className="font-poppins mt-2 text-accent font-semibold tracking-[0.2em] text-xs md:text-base uppercase mb-4 drop-shadow-[0_0_10px_rgba(168,85,247,0.5)]">
             {translation.hero.greeting}
           </span>
 
-          <h1 className="font-poppins font-black text-5xl md:text-8xl lg:text-9xl tracking-tighter text-white mb-4 leading-tight md:leading-[0.9]">
+          <h1 className="font-poppins font-black text-4xl md:text-8xl lg:text-9xl tracking-tighter text-white mb-2 leading-tight md:leading-[0.9]">
             PAUL<span className="text-gradient md:ml-8 block md:inline">AGUSTIN</span>
           </h1>
 
-          <div className="h-1.5 w-24 md:w-32 bg-linear-to-r from-accent to-accentHover my-6 md:my-8 rounded-full shadow-[0_0_20px_#a855f7]"></div>
+          <div className="h-1 w-16 md:w-32 bg-linear-to-r from-accent to-accentHover my-4 md:my-8 rounded-full shadow-[0_0_20px_#a855f7]"></div>
 
-          <h2 className="font-poppins text-xl md:text-5xl text-gray-300 font-light max-w-2xl mx-auto leading-relaxed">
+          <h2 className="font-poppins text-lg md:text-5xl text-gray-300 font-light max-w-2xl mx-auto leading-relaxed">
             <span className="font-semibold text-white">
 							{translation.hero.role}
 						</span>
           </h2>
 
-          <p className="mt-6 md:mt-8 text-gray-400 text-lg md:text-xl max-w-2xl px-4 md:px-0">
+          <p className="mt-4 md:mt-8 text-gray-400 text-base md:text-xl max-w-2xl px-4 md:px-0">
             {translation.hero.description}
           </p>
 

@@ -10,6 +10,17 @@ export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
@@ -43,7 +54,6 @@ export const Navbar = () => {
           PAUL<span className="text-accent ml-1.5 md:ml-2">AGUSTIN</span>
         </motion.a>
 
-        {/* Desktop & Tablet */}
         <div className="hidden md:flex items-center gap-4 lg:gap-8">
           {navs.map((link, idx) => (
             <motion.a
@@ -68,7 +78,6 @@ export const Navbar = () => {
           </motion.div>
         </div>
 
-        {/* Mobile Toggle */}
         <button
           onClick={() => setIsOpen(!isOpen)}
           className="md:hidden text-white p-2 hover:bg-white/5 rounded-lg transition-colors z-110 relative"
@@ -78,7 +87,6 @@ export const Navbar = () => {
         </button>
       </div>
 
-      {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {isOpen && (
           <>
@@ -93,20 +101,20 @@ export const Navbar = () => {
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="md:hidden fixed top-0 right-0 h-screen w-[75%] max-w-sm bg-primary border-l border-accent z-100 shadow-2xl flex flex-col pt-24"
+              transition={{ type: "tween", duration: 0.3, ease: "easeInOut" }}
+              className="md:hidden fixed top-0 right-0 h-screen w-full sm:w-[75%] max-w-sm bg-primary border-l border-accent z-100 shadow-2xl flex flex-col"
             >
-              <div className="flex flex-col h-full p-8">
-                <div className="flex flex-col gap-6">
+              <div className="flex flex-col h-full p-8 pt-24">
+                <div className="flex flex-col gap-5">
                   {navs.map((link, idx) => (
                     <motion.a
                       key={link.name}
                       initial={{ opacity: 0, x: 20 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: idx * 0.05 + 0.2 }}
+                      transition={{ delay: idx * 0.05 + 0.1 }}
                       href={link.href}
                       onClick={() => setIsOpen(false)}
-                      className="text-2xl text-gray-400 hover:text-accent font-medium transition-colors py-2"
+                      className="text-xl text-gray-400 hover:text-accent font-medium transition-colors"
                     >
                       {link.name}
                     </motion.a>
@@ -116,8 +124,8 @@ export const Navbar = () => {
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  transition={{ delay: 0.5 }}
-                  className="mt-auto pt-8 border-t border-white/10 flex items-center justify-between"
+                  transition={{ delay: 0.4 }}
+                  className="mt-auto pb-10 pt-8 border-t border-white/10 flex items-center justify-between"
                 >
                   <span className="text-gray-400 text-sm font-medium">Language</span>
                   <LanguageToggle />

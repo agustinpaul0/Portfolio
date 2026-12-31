@@ -99,7 +99,7 @@ main { position: relative; }
 .langs button { padding: 0.5rem 0.55rem; text-transform: uppercase; color: var(--muted); transition: color 0.3s, translate 0.3s var(--out); }
 .langs button[aria-pressed="true"], .langs button:hover { color: var(--acid); }
 
-/* Phone menu: the green page opens from the button */
+/* Phone menu: the bright page opens from the button */
 .pill-small, .menu { display: none; }
 .burger { position: relative; width: 2.75rem; height: 2.5rem; border-radius: 99px; background: var(--acid); }
 .burger i { position: absolute; left: 50%; top: 50%; width: 1.15rem; height: 2.5px; margin: -1.25px 0 0 -0.575rem; border-radius: 2px; background: var(--black); transition: transform 0.45s var(--out); }
@@ -109,14 +109,15 @@ main { position: relative; }
 .burger[aria-expanded="true"] i:last-child { transform: rotate(-45deg); }
 .menu {
 	position: fixed; inset: 0; z-index: 48; flex-direction: column; justify-content: safe center; gap: 0.2rem; padding: 6.5rem 1.4rem 2rem;
-	overflow-y: auto; overscroll-behavior: contain; background: var(--forest); color: var(--bone);
+	overflow-y: auto; overscroll-behavior: contain; background: var(--acid); color: var(--black);
 	clip-path: circle(0 at calc(100% - 3.2rem) 2.8rem); visibility: hidden; transition: clip-path 0.65s var(--out), visibility 0s 0.65s;
 }
 .menu.is-open { clip-path: circle(150vmax at calc(100% - 3.2rem) 2.8rem); visibility: visible; transition: clip-path 0.9s cubic-bezier(0.5, 0, 0.2, 1), visibility 0s; }
 .menu a { overflow: hidden; padding: 0.1em 0; font-size: clamp(2.2rem, 12.5vw, 4.5rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.045em; }
 .menu a span { display: block; translate: 0 115%; transition: translate 0.4s var(--out); }
 .menu.is-open a span { translate: 0 0; transition: translate 0.75s var(--out) calc(0.16s + var(--i) * 0.045s); }
-.menu a:is(.is-active, :active) { color: var(--acid); }
+.menu a { align-self: flex-start; padding-inline: 0.22em; margin-left: -0.22em; border-radius: 0.3em; }
+.menu a:is(.is-active, :active) { margin-left: 0; background: var(--black); color: var(--acid); }
 
 /* Scrollbar */
 @media (hover: hover) and (pointer: fine) {

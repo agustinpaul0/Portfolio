@@ -26,7 +26,8 @@ export const Header = ({ build }: { build: number }) => {
 	] as const;
 
 	useEffect(() => {
-		/* The bar only reacts to a decided movement: a finger trembles, and phones bounce at the edges */
+		/* The bar only reacts to a decided movement: a finger trembles, and phones bounce at the edges.
+		   It takes longer to come back, so a small step up inside a scene does not bring it in */
 		let turn = window.scrollY;
 		let down = false;
 		const page = ScrollTrigger.create({
@@ -35,7 +36,7 @@ export const Header = ({ build }: { build: number }) => {
 			onUpdate: (self) => {
 				const y = Math.min(Math.max(self.scroll(), 0), self.end);
 				if (down ? y > turn : y < turn) turn = y;
-				else if (Math.abs(y - turn) > 48) {
+				else if (Math.abs(y - turn) > (down ? 140 : 48)) {
 					down = !down;
 					turn = y;
 				}

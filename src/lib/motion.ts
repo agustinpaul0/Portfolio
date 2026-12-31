@@ -36,7 +36,15 @@ let lenis: Lenis | null = null;
 
 export const startSmoothScroll = () => {
 	if (!motionOK) return () => {};
-	const instance = new Lenis({ lerp: 0.11 });
+	const instance: Lenis = new Lenis({
+		lerp: 0.11,
+		/* Turning back answers at once: whatever was left of the previous direction is dropped */
+		virtualScroll: ({ deltaY }) => {
+			const left = instance.targetScroll - instance.animatedScroll;
+			if (instance.isScrolling === "smooth" && left * deltaY < 0) instance.targetScroll = instance.animatedScroll;
+			return true;
+		},
+	});
 	lenis = instance;
 	const tick = (time: number) => instance.raf(time * 1000);
 	instance.on("scroll", ScrollTrigger.update);

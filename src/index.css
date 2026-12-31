@@ -213,6 +213,7 @@ html:not(.motion) { scrollbar-width: thin; scrollbar-color: var(--acid) var(--bl
 .tone-e0 { background: var(--acid); color: var(--black); --hot: currentColor; }
 .tone-e1 { background: var(--green); color: var(--black); --hot: var(--bone); }
 .tone-e2 { background: var(--bone); color: var(--black); --hot: currentColor; }
+.tone-e3 { background: var(--forest); color: var(--bone); --hot: var(--acid); }
 .edu-text { align-self: stretch; display: flex; flex-direction: column; }
 .edu-period { font-size: 1.5rem; font-weight: 600; margin-bottom: auto; padding-bottom: 2rem; }
 .edu h3 { font-size: clamp(2.2rem, 5.2vw, 5.4rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.04em; text-wrap: balance; }

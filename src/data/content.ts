@@ -146,6 +146,14 @@ export const data: Record<Language, Content> = {
 					figureLabel: "Promedio",
 				},
 				{
+					period: "2023 / Hoy",
+					title: "Desarrollo Full Stack",
+					place: "Formación autodidacta",
+					desc: "En paralelo a la carrera, con documentación oficial y proyectos propios. Empezó por gusto y se convirtió en mi trabajo. Hoy la sigo por el lado de la IA y los datos.",
+					figure: "4",
+					figureLabel: "Años aprendiendo por mi cuenta",
+				},
+				{
 					period: "2024",
 					title: "Inglés C1 Advanced",
 					place: "Cambridge",
@@ -382,6 +390,14 @@ export const data: Record<Language, Content> = {
 					desc: "Final year. Algorithms, compilers, operating systems, networks, databases, software engineering and artificial intelligence.",
 					figure: "9.61",
 					figureLabel: "Average out of 10",
+				},
+				{
+					period: "2023 / Now",
+					title: "Full Stack Development",
+					place: "Self-taught",
+					desc: "Alongside my degree, with official documentation and my own projects. It started for fun and became my job. Now I'm taking it into AI and data.",
+					figure: "4",
+					figureLabel: "Years learning on my own",
 				},
 				{
 					period: "2024",

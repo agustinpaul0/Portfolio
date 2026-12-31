@@ -1,86 +1,61 @@
-import type { IconType } from "react-icons";
-import {
-	SiReact,
-	SiTypescript,
-	SiTailwindcss,
-	SiPostgresql,
-	SiGit,
-	SiDocker,
-	SiFigma,
-	SiSpringboot,
-	SiHtml5,
-	SiCss3,
-	SiJavascript,
-	SiMysql,
-	SiLinux,
-} from "react-icons/si";
-import { DiJava } from "react-icons/di";
+export type Language = "es" | "en";
 
-export interface ProjectItem {
-	id: number;
+export interface JourneyRow {
+	period: string;
 	title: string;
+	place: string;
 	desc: string;
-	tech: string[];
-	background_image: string;
-	link_btn_title: string;
-	link_url: string;
-	demo_video: string;
-}
-
-export interface StackItem {
-	name: string;
-	level: string;
-	logo: IconType;
+	tech?: string;
+	photo?: string;
 }
 
 export interface EducationItem {
-	id: number;
-	degree: string;
-	institution: string;
-	year: string;
+	period: string;
+	title: string;
+	place: string;
 	desc: string;
+	figure: string;
+	figureLabel: string;
+}
+
+export interface Project {
+	id: string;
+	title: string;
+	desc: string;
+	tech: string;
+	images: string[];
+	/* Width / height shared by its photos; 16:9 by default */
+	ratio?: number;
+	site?: string;
+	repo?: string;
+	demo?: string;
 }
 
 export interface Content {
-	loading_screen: {
-		welcome_message: string;
-	};
-	nav: {
-		home: string;
-		experience: string;
-		education: string;
-		showcase: string;
-		contact: string;
-	};
-	hero: {
-		greeting: string;
-		role: string;
-		description: string;
-		portfolio_btn_txt: string;
-		cv_btn_txt: string;
-		contact_btn_txt: string;
-	};
-	education: {
-		title: string;
-		subtitle: string;
-	};
-	experience: {
-		title: string;
-		subtitle: string;
-	};
-	portfolio_showcase: {
-		title: string;
-		subtitle: string;
-		tabs: {
-			projects: string;
-			stack: string;
-		};
-	};
-	contact: {
-		title: string;
-		subtitle: string;
-		form_title: string;
+	meta: { title: string };
+	nav: { journey: string; education: string; modochanga: string; projects: string; stack: string; contact: string };
+	hero: { left: string; right: string; intro: string; scroll: string; cv: string; cvFile: string };
+	manifesto: string;
+	journey: { title: string; experience: JourneyRow[] };
+	education: { title: string; items: EducationItem[] };
+	merge: { left: string; right: string; result: string };
+	modochanga: {
+		tagline: string;
 		desc: string;
+		credit: string;
+		visit: string;
+		stats: { value: number; prefix?: string; label: string }[];
+		shots: string[];
+	};
+	projects: { title: string; phrase: string; drag: string; site: string; repo: string; demo: string; close: string; zoom: string; photo: string; prev: string; next: string; items: Project[] };
+	stack: { title: string; groups: string[] };
+	contact: {
+		phrase: string;
+		copy: string;
+		copied: string;
+		title: string;
+		desc: string;
+		again: string;
 		name: string;
 		email: string;
 		msg: string;
@@ -88,412 +63,485 @@ export interface Content {
 		sending: string;
 		success: string;
 		error: string;
-	};
-	data: {
-		projects: ProjectItem[];
-		stack: StackItem[];
-		education: EducationItem[];
-		experience: ExperienceItem[];
+		clock: string;
+		top: string;
 	};
 }
 
-export interface ExperienceItem {
-	id: number;
-	role: string;
-	company: string;
-	period: string;
-	desc: string;
-	tech: string[];
-}
+const GITHUB = "https://github.com/agustinpaul0";
+const shots = (name: string, count: number) => Array.from({ length: count }, (_, i) => `/work/${name}-${i + 1}.webp`);
 
-export const data: Record<"es" | "en", Content> = {
+export const data: Record<Language, Content> = {
 	es: {
-		loading_screen: {
-			welcome_message: "¡Hola Mundo!",
-		},
+		meta: { title: "Agustín Paul | Full Stack Software Engineer" },
 		nav: {
-			home: "Sobre mí",
-			experience: "Experiencia",
-			education: "Educación",
-			showcase: "Portafolio",
+			journey: "Recorrido",
+			education: "Formación",
+			modochanga: "ModoChanga",
+			projects: "Proyectos",
+			stack: "Stack",
 			contact: "Contacto",
 		},
 		hero: {
-			greeting: "Bienvenido/a a mi portafolio",
-			role: "Desarrollador Full-Stack",
-			description:
-				"Experto en análisis técnico y diseño de soluciones. Combino una sólida base en sistemas con tecnologías modernas para crear software eficiente, fiable y de alto rendimiento.",
-			portfolio_btn_txt: "Ver proyectos",
-			cv_btn_txt: "Descargar CV",
-			contact_btn_txt: "Contactarme",
+			left: "Full Stack",
+			right: "Software Engineer",
+			intro: "Diseño, desarrollo y mantengo software que se usa todos los días. Desde Bahía Blanca, Argentina.",
+			scroll: "Scrolleá",
+			cv: "Descargar CV",
+			cvFile: "/PAUL_AGUSTIN_CV_ES.pdf",
 		},
-		education: {
-			title: "Formación Académica",
-			subtitle: "Estudios",
-		},
-		experience: {
-			title: "Experiencia Profesional",
-			subtitle: "Trayectoria laboral",
-		},
-		portfolio_showcase: {
-			title: "Portafolio",
-			subtitle: "Mi trabajo, habilidades y certificaciones",
-			tabs: {
-				projects: "Proyectos",
-				stack: "Tecnologías",
-			},
-		},
-		contact: {
-			title: "Contacto",
-			subtitle: "¿Listo para empezar?",
-			form_title: "¡Vamos a conectar!",
-			desc: "Si tenés un proyecto en mente o simplemente querés saludarme, envíame un mensaje.",
-			name: "Tu Nombre",
-			email: "Tu Email",
-			msg: "Tu Mensaje",
-			send: "Enviar Mensaje",
-			sending: "Enviando...",
-			success: "¡Mensaje enviado con éxito!",
-			error: "Hubo un error al enviar el mensaje.",
-		},
-		data: {
-			projects: [
-				{
-					id: 1,
-					title: "Sistema de Gestión de Stock",
-					desc: "Aplicación web full-stack orientada a comercios para la gestión de productos, ventas, clientes y transacciones. Incluye control de stock, registro de ingresos y gastos, panel de estadísticas y autenticación con roles y vistas diferenciadas según permisos. Backend desarrollado en Java con Quarkus y PostgreSQL, frontend en React con TypeScript y Tailwind CSS. Proyecto en proceso de migración y mejora continua.",
-					tech: [
-						"React",
-						"TypeScript",
-						"Tailwind CSS",
-						"Java",
-						"Quarkus",
-						"PostgreSQL",
-						"Docker",
-						"Shell Script",
-						"REST Integration",
-					],
-					background_image: "GreatPhonesBB-banner.jpeg",
-					link_url: "https://github.com/agustinpaul0/",
-					link_btn_title: "Ver repositorio",
-					demo_video: "/GreatPhonesBB.mp4",
-				},
-				{
-					id: 2,
-					title: "Super Mario Bros – Java Nativo desde Cero",
-					desc: "Videojuego 2D inspirado en Super Mario Bros desarrollado íntegramente en Java nativo, sin el uso de frameworks o motores de juego. Diseño de arquitectura orientada a objetos aplicando principios SOLID y Clean Code, junto con múltiples patrones de diseño. Implementación de concurrencia para el manejo del game loop, animaciones, entrada del usuario y lógica del juego. Persistencia de datos y ranking mediante Java Serializable y modelado del sistema con UML. Proyecto desarrollado de forma colaborativa, enfocado en robustez, mantenibilidad y escalabilidad del código.",
-					tech: [
-						"Java (Native)",
-						"OOP",
-						"Concurrency",
-						"Design Patterns",
-						"SOLID",
-						"Clean Code",
-						"UML",
-					],
-					background_image: "super-mario-bros-banner.jpeg",
-					link_url: "https://github.com/agustinpaul0/SuperMarioBros",
-					link_btn_title: "Ver repositorio",
-					demo_video: "/Super-Mario-Bros.mp4",
-				},
-				{
-					id: 3,
-					title: "Streamflix – Clon de Netflix",
-					desc: "Single Page Application inspirada en Netflix, desarrollada con React, TypeScript y Tailwind CSS. Implementa exploración de contenido, búsqueda avanzada, sistema de favoritos y flujo de autenticación utilizando tokens de sesión de TMDB. Optimización de rendimiento mediante lazy loading y React Suspense. Aplicación mobile-first desplegada en Vercel.",
-					tech: [
-						"React",
-						"TypeScript",
-						"Tailwind CSS",
-						"Context API",
-						"React Router",
-						"TMDB API",
-						"Vercel",
-					],
-					background_image: "streamflix-banner.jpeg",
-					link_url: "https://github.com/agustinpaul0/StreamFlix",
-					link_btn_title: "Ver repositorio",
-					demo_video: "/Streamflix.mp4",
-				},
-				{
-					id: 4,
-					title: "Aplicación Web React + Prolog",
-					desc: "Aplicación web que integra un frontend desarrollado en React con un motor lógico implementado en Prolog. El proyecto explora la resolución de problemas mediante programación declarativa y razonamiento basado en reglas, combinando paradigmas imperativos y lógicos. Incluye documentación técnica detallada en el repositorio.",
-					tech: ["React", "JavaScript", "Prolog", "Logic Programming"],
-					background_image: "m2-blocks-banner.jpeg",
-					link_url: "https://github.com/agustinpaul0/M2-Blocks",
-					link_btn_title: "Ver repositorio",
-					demo_video: "/m2blocks.mp4",
-				},
-			],
-			stack: [
-				{ name: "React", level: "Intermedio", logo: SiReact },
-				{ name: "HTML5", level: "Intermedio", logo: SiHtml5 },
-				{ name: "CSS3", level: "Intermedio", logo: SiCss3 },
-				{ name: "Tailwind CSS", level: "Intermedio", logo: SiTailwindcss },
-				{ name: "JavaScript", level: "Intermedio", logo: SiJavascript },
-				{ name: "TypeScript", level: "Intermedio", logo: SiTypescript },
-				{ name: "Spring Boot", level: "Básico", logo: SiSpringboot },
-				{ name: "Java", level: "Avanzado", logo: DiJava },
-				{ name: "PostgreSQL", level: "Intermedio", logo: SiPostgresql },
-				{ name: "MySQL", level: "Intermedio", logo: SiMysql },
-				{ name: "Git / GitHub", level: "Intermedio", logo: SiGit },
-				{ name: "Docker", level: "Básico", logo: SiDocker },
-				{ name: "Figma", level: "Básico", logo: SiFigma },
-				{ name: "Linux", level: "Intermedio", logo: SiLinux },
-			],
-			education: [
-				{
-					id: 1,
-					degree: "Licenciatura en Ciencias de la Computación",
-					institution: "Universidad Nacional del Sur",
-					year: "2023 - Presente",
-					desc: "Formación en programación imperativa, orientada a objetos y lógica, con experiencia en Pascal, C, Java y Prolog. Conocimientos en estructuras de datos, algoritmos, patrones de diseño (incluyendo principios SOLID), desarrollo de interfaces gráficas y videojuegos 2D. Experiencia en sistemas operativos, Linux, manejo de memoria, threads y shell scripting. Capacitado en análisis y diseño de sistemas, elicitación de requerimientos, métodos de cómputo científico y estadística, con sólidas bases matemáticas y lógicas. Manejo de bases de datos relacionales con SQL, MySQL y PostgreSQL, incluyendo diseño de esquemas y normalización. Experiencia en proyectos individuales y grupales, trabajando de manera colaborativa mediante Git y GitHub para control de versiones y coordinación de equipos.",
-				},
-				{
-					id: 2,
-					degree: "Desarrollador Full-Stack",
-					institution: "Autodidacta",
-					year: "2023 - Presente",
-					desc: "Desarrollo full-stack autodidacta enfocado en aplicaciones web modernas. Experiencia en construcción de APIs RESTful con autenticación JWT, contenerización con Docker y Docker Compose, y manejo de PostgreSQL. Desarrollo frontend con React, JavaScript, TypeScript y Tailwind CSS para crear aplicaciones SPA responsive. Conocimientos en protocolos de internet, seguridad del navegador, integración frontend-backend, diseño de endpoints y despliegue de aplicaciones en producción.",
-				},
-				{
-					id: 3,
-					degree: "Inglés – Nivel Avanzado (C1)",
-					institution: "Cambridge Assessment English",
-					year: "2011 - Presente",
-					desc: "Certificación Cambridge Advanced nivel C1 otorgada por Cambridge Assessment English, complementada con Cambridge First Certificate for Schools nivel B2. Competencia profesional en comunicación técnica oral y escrita, capacidad para interpretar documentación especializada en el ámbito tecnológico y colaborar eficazmente en entornos de trabajo internacionales. Más de 10 años de formación continua en lengua inglesa.",
-				},
-			],
+		manifesto: "Software de punta a punta.",
+		journey: {
+			title: "Mi recorrido",
 			experience: [
 				{
-					id: 1,
-					role: "Desarrollador Full-Stack (Contractor)",
-					company: "WeDevelop (Robotic Crew)",
-					period: "2026 - Presente",
-					desc: "Desarrollo de aplicaciones web y mobile en entornos productivos para diversos clientes, trabajando bajo modalidad contractor en equipos distribuidos. Participación en el diseño e implementación de arquitecturas modernas basadas en SSR y CSR con Next.js, desarrollo de APIs escalables con GraphQL y Node.js, e integración completa frontend-backend. Experiencia en contenerización de servicios utilizando Docker y Docker Compose para entornos consistentes de desarrollo y despliegue. Enfoque en performance, mantenibilidad y experiencia de usuario (UX/UI), colaborando en entornos ágiles con equipos distribuidos.",
-					tech: [
-						"Next.js",
-						"React",
-						"TypeScript",
-						"Tailwind CSS",
-						"Node.js",
-						"Express.js",
-						"GraphQL",
-						"Apollo Server",
-						"Apollo Client",
-						"PostgreSQL",
-						"OpenAPI",
-						"Zod",
-						"Zustand",
-						"React Native",
-						"Android Studio",
-						"Firebase",
-						"Google Cloud",
-						"Docker",
-						"Docker Compose",
-						"Figma",
-						"SSR / CSR",
-						"UX/UI",
-					],
+					period: "2026 / Hoy",
+					title: "Full Stack Software Engineer",
+					place: "ModoChanga",
+					desc: "Plataforma de trabajos temporales. Soy el único desarrollador: relevamiento con los fundadores, arquitectura, desarrollo, despliegue y mantenimiento del servidor en producción.",
+					tech: "TypeScript, React, Node.js, PostgreSQL, Socket.IO, Docker, Cloudflare, GitHub Actions",
+					photo: "/work/changa-portada.webp",
+				},
+				{
+					period: "2026 / Hoy",
+					title: "Software Engineer independiente",
+					place: "Sistemas para comercios",
+					desc: "Sistemas de gestión y tiendas online a medida, desde la captación del cliente hasta el mantenimiento. En varios proyectos coordiné a otros estudiantes de la carrera y revisé cada entrega.",
+					tech: "Next.js, React, TypeScript, PostgreSQL, Drizzle ORM, Docker, Vitest, Playwright",
+					photo: "/work/bonuslife-1.webp",
+				},
+				{
+					period: "2026",
+					title: "Full Stack Software Engineer",
+					place: "WeDevelop",
+					desc: "Mi primera experiencia en una empresa de software, como contractor, en aplicaciones web y móviles para sus clientes. Ahí aprendí la mayor parte del stack que uso hoy.",
+					tech: "Next.js, GraphQL, React Native, Firebase, Google Cloud, Docker, Figma",
+				},
+				{
+					period: "2025 / Hoy",
+					title: "Profesor de inglés",
+					place: "Cambridge Institute",
+					desc: "Clases en distintos niveles. Me acostumbró a explicar temas complejos con claridad, algo que uso a diario con clientes y equipos.",
+				},
+				{
+					period: "2020",
+					title: "Investigación y análisis de datos",
+					place: "Total Suppliers",
+					desc: "Investigué proveedores y tecnologías industriales para una empresa del Reino Unido. Armé y depuré las bases de datos y escribí informes en inglés que sirvieron para diseñar su sitio web.",
+					tech: "Análisis de datos, Excel, Informes en inglés",
 				},
 			],
+		},
+		education: {
+			title: "Formación",
+			items: [
+				{
+					period: "2023 / Hoy",
+					title: "Licenciatura en Ciencias de la Computación",
+					place: "Universidad Nacional del Sur",
+					desc: "Último año. Algoritmos, compiladores, sistemas operativos, redes, bases de datos, ingeniería de software e inteligencia artificial.",
+					figure: "9,61",
+					figureLabel: "Promedio",
+				},
+				{
+					period: "2024",
+					title: "Inglés C1 Advanced",
+					place: "Cambridge",
+					desc: "Certificado C1 Advanced, después del B2 First for Schools de 2022.",
+					figure: "C1",
+					figureLabel: "Nivel avanzado",
+				},
+				{
+					period: "2016 / 2022",
+					title: "Técnico Electromecánico",
+					place: "E.E.S.T. N.º 1, Ingeniero White",
+					desc: "Automatización con PLC y Arduino, y diseño y armado de máquinas para reciclar plástico.",
+					figure: "9,72",
+					figureLabel: "Promedio",
+				},
+			],
+		},
+		merge: { left: "Back End", right: "Front End", result: "Full Stack" },
+		modochanga: {
+			tagline: "Changas cerca tuyo, resueltas hoy.",
+			desc: "Una plataforma para publicar y conseguir trabajos temporales en Argentina. La desarrollé de punta a punta y sostuvo sin caídas los picos de tráfico después de salir en La Brújula 24 y LU32.",
+			credit: "Diseño hecho en conjunto con los fundadores.",
+			visit: "Ver modochanga.com",
+			stats: [
+				{ value: 3500, prefix: "+", label: "Usuarios registrados" },
+				{ value: 1, label: "Desarrollador" },
+				{ value: 8000, prefix: "+", label: "Pruebas automatizadas" },
+			],
+			shots: ["Listado de changas activas", "Detalle de una changa", "Vidriera de trabajadores", "Perfil de un trabajador", "Promociones de Modo Flash"],
+		},
+		projects: {
+			title: "Proyectos",
+			phrase: "De un compilador a una tienda online: aprendo construyendo.",
+			drag: "Arrastrá para girar, tocá una foto para ampliarla",
+			site: "Ver sitio",
+			repo: "Ver código",
+			demo: "Ver demo",
+			close: "Cerrar",
+			zoom: "Ampliar",
+			photo: "Foto",
+			prev: "Anterior",
+			next: "Siguiente",
+			items: [
+				{
+					id: "gestion",
+					title: "Gestión para comercios",
+					desc: "Stock, punto de venta, caja, cuentas corrientes, roles y auditoría, con tienda online integrada. Una base modular propia que adapto y entrego en días.",
+					tech: "Next.js, TypeScript, PostgreSQL, Drizzle ORM",
+					images: shots("panel", 4),
+				},
+				{
+					id: "bonuslife",
+					title: "BonusLife",
+					desc: "Tienda de suplementos deportivos. En la portada, el pote se abre a medida que scrolleás y presenta cada línea de productos.",
+					tech: "Next.js, TypeScript, GSAP, PostgreSQL",
+					images: shots("bonuslife", 2),
+					site: "https://bonus.life",
+				},
+				{
+					id: "prestigio",
+					title: "Prestigio",
+					desc: "Perfumería con precios minoristas y mayoristas, filtros por marca y un carrito que cierra el pedido por WhatsApp.",
+					tech: "Next.js, TypeScript, PostgreSQL, Cloudinary",
+					images: shots("prestigio", 4),
+					site: "https://prestigiobb.com",
+				},
+				{
+					id: "barberia",
+					title: "Prestigio Barbería",
+					desc: "Sitio para la barbería: un sillón en 3D rodeado de sus herramientas, que se mueven con el scroll, y turnos por WhatsApp.",
+					tech: "JavaScript, Three.js, GSAP, Vite",
+					images: shots("barberia", 2),
+				},
+				{
+					id: "compilador",
+					title: "Compilador MiniJava",
+					desc: "Un compilador completo en cinco etapas, del análisis léxico a la generación de código para una máquina de pila. Probado con decenas de miles de programas.",
+					tech: "Java, Maven, JUnit",
+					images: shots("compilador", 1),
+				},
+				{
+					id: "fia",
+					title: "Gestión para la FIA",
+					desc: "Proyecto universitario en equipo y con Scrum: calendario, escuderías, puntajes, controles técnicos y sanciones de varias categorías.",
+					tech: "React, Hono, PostgreSQL, Docker",
+					images: shots("fia", 4),
+					ratio: 1.6,
+					repo: `${GITHUB}/fia-project`,
+				},
+				{
+					id: "ml",
+					title: "Películas y redes neuronales",
+					desc: "Clasificación de películas en tres niveles de calidad, comparando un árbol de decisión con una red neuronal.",
+					tech: "Python, scikit-learn, Keras",
+					images: shots("ml", 3),
+				},
+				{
+					id: "agentes",
+					title: "Entorno agéntico",
+					desc: "El entorno en el que trabajan los agentes de IA en mis proyectos: reglas compartidas, controles automáticos y revisores que se verifican entre sí.",
+					tech: "Claude Code, MCP, OpenCode, Antigravity",
+					images: shots("agentes", 4),
+				},
+				{
+					id: "scala",
+					title: "Resúmenes y entidades",
+					desc: "Resume textos, detecta personas y organizaciones, y las completa con datos de Wikipedia.",
+					tech: "Scala 3, Python, spaCy, Docker",
+					images: shots("scala", 1),
+				},
+				{
+					id: "mario",
+					title: "Super Mario Bros",
+					desc: "El clásico en Java puro, sin motor de juego, hecho entre cinco. Patrones de diseño, hilos y un modo alternativo con estética de DOOM.",
+					tech: "Java, Swing, UML",
+					images: shots("mario", 3),
+					ratio: 2.05,
+					repo: `${GITHUB}/SuperMarioBros`,
+					demo: "/Super-Mario-Bros.mp4",
+				},
+				{
+					id: "m2blocks",
+					title: "M2 Blocks",
+					desc: "Un puzzle numérico con toda la lógica en Prolog (fusiones, gravedad y reacciones en cadena) y la interfaz en React.",
+					tech: "Prolog, React",
+					images: shots("m2blocks", 3),
+					ratio: 1.42,
+					repo: `${GITHUB}/M2-Blocks`,
+					demo: "/m2blocks.mp4",
+				},
+				{
+					id: "streamflix",
+					title: "Streamflix",
+					desc: "Catálogo de películas y series con búsqueda, favoritos y sesión. Mi primer proyecto web grande, hecho sin asistencia de IA.",
+					tech: "React, TypeScript, TMDB API",
+					images: shots("streamflix", 1),
+					ratio: 2.47,
+					repo: `${GITHUB}/StreamFlix`,
+					demo: "/Streamflix.mp4",
+				},
+			],
+		},
+		stack: {
+			title: "Stack",
+			groups: ["Front End", "Back End", "Datos", "Infraestructura", "IA y Pruebas"],
+		},
+		contact: {
+			phrase: "¿Tenés una idea? Hagámosla realidad",
+			copy: "Copiar mail",
+			copied: "¡Copiado!",
+			title: "Hablemos",
+			desc: "Un proyecto, una propuesta o un saludo. Respondo personalmente.",
+			again: "Otra explosión",
+			name: "Tu nombre",
+			email: "Tu mail",
+			msg: "Tu mensaje",
+			send: "Enviar",
+			sending: "Enviando...",
+			success: "¡Listo! Te respondo pronto.",
+			error: "No se pudo enviar. Probá de nuevo o escribime por mail.",
+			clock: "en Bahía Blanca",
+			top: "Volver arriba",
 		},
 	},
 	en: {
-		loading_screen: {
-			welcome_message: "Hello World!",
-		},
+		meta: { title: "Agustín Paul | Full Stack Software Engineer" },
 		nav: {
-			home: "About me",
-			experience: "Experience",
+			journey: "Journey",
 			education: "Education",
-			showcase: "Portfolio",
+			modochanga: "ModoChanga",
+			projects: "Projects",
+			stack: "Stack",
 			contact: "Contact",
 		},
 		hero: {
-			greeting: "Welcome to my portfolio",
-			role: "Full Stack Developer",
-			description:
-				"Expert in technical analysis and solution design. I combine a strong systems background with modern technologies to create efficient, reliable, and high-performance software.",
-			portfolio_btn_txt: "See projects",
-			cv_btn_txt: "Download CV",
-			contact_btn_txt: "Contact me",
+			left: "Full Stack",
+			right: "Software Engineer",
+			intro: "I design, build and maintain software people use every day. From Bahía Blanca, Argentina.",
+			scroll: "Scroll",
+			cv: "Download CV",
+			cvFile: "/PAUL_AGUSTIN_CV_EN.pdf",
 		},
-		education: {
-			title: "Academic Background",
-			subtitle: "Studies",
-		},
-		experience: {
-			title: "Professional Experience",
-			subtitle: "Career path",
-		},
-		portfolio_showcase: {
-			title: "Portfolio",
-			subtitle: "My work, skills, and certifications",
-			tabs: {
-				projects: "Projects",
-				stack: "Tech Stack",
-			},
-		},
-		contact: {
-			title: "Get in Touch",
-			subtitle: "Ready to start?",
-			form_title: "Let's connect!",
-			desc: "If you have a project in mind or just want to say hi, send me a message.",
-			name: "Your Name",
-			email: "Your Email",
-			msg: "Your Message",
-			send: "Send Message",
-			sending: "Sending...",
-			success: "Message sent successfully!",
-			error: "There was an error sending the message.",
-		},
-		data: {
-			projects: [
-				{
-					id: 1,
-					title: "Stock Management System",
-					desc: "Full-stack web application oriented to retail businesses for managing products, sales, customers, and transactions. Includes inventory control, income and expense tracking, statistics dashboard, and authentication with role-based differentiated views and permissions. Backend developed in Java with Quarkus and PostgreSQL, frontend in React with TypeScript and Tailwind CSS. Project currently undergoing migration and continuous improvement.",
-					tech: [
-						"React",
-						"TypeScript",
-						"Tailwind CSS",
-						"Java",
-						"Quarkus",
-						"PostgreSQL",
-						"Docker",
-						"Shell Script",
-						"REST Integration",
-					],
-					background_image: "GreatPhonesBB-banner.jpeg",
-					link_url: "https://github.com/agustinpaul0/",
-					link_btn_title: "View repository",
-					demo_video: "/GreatPhonesBB.mp4",
-				},
-				{
-					id: 2,
-					title: "Super Mario Bros – Pure Native Java from Scratch",
-					desc: "2D video game inspired by Super Mario Bros developed entirely in pure native Java, without using frameworks or game engines. Object-oriented architecture design applying SOLID principles and Clean Code, along with multiple design patterns. Concurrency implementation for handling the game loop, animations, user input, and game logic. Data persistence and ranking system using Java Serializable and system modeling with UML. Project developed collaboratively, focused on code robustness, maintainability, and scalability.",
-					tech: [
-						"Java (Native)",
-						"OOP",
-						"Concurrency",
-						"Design Patterns",
-						"SOLID",
-						"Clean Code",
-						"UML",
-					],
-					background_image: "super-mario-bros-banner.jpeg",
-					link_url: "https://github.com/agustinpaul0/SuperMarioBros",
-					link_btn_title: "View repository",
-					demo_video: "/Super-Mario-Bros.mp4",
-				},
-				{
-					id: 3,
-					title: "Streamflix – Netflix Clone",
-					desc: "Single Page Application inspired by Netflix, developed with React, TypeScript, and Tailwind CSS. Implements content browsing, advanced search, favorites system, and authentication flow using TMDB session tokens. Performance optimization through lazy loading and React Suspense. Mobile-first application deployed on Vercel.",
-					tech: [
-						"React",
-						"TypeScript",
-						"Tailwind CSS",
-						"Context API",
-						"React Router",
-						"TMDB API",
-						"Vercel",
-					],
-					background_image: "streamflix-banner.jpeg",
-					link_url: "https://github.com/agustinpaul0/StreamFlix",
-					link_btn_title: "View repository",
-					demo_video: "/Streamflix.mp4",
-				},
-				{
-					id: 4,
-					title: "React + Prolog Web Application",
-					desc: "Web application integrating a React frontend with a logic engine implemented in Prolog. The project explores problem-solving through declarative programming and rule-based reasoning, combining imperative and logic paradigms. Includes detailed technical documentation in the repository.",
-					tech: [
-						"React",
-						"JavaScript",
-						"Prolog",
-						"Logic Programming",
-					],
-					background_image: "m2-blocks-banner.jpeg",
-					link_url: "https://github.com/agustinpaul0/M2-Blocks",
-					link_btn_title: "View repository",
-					demo_video: "/m2blocks.mp4",
-				},
-			],
-			stack: [
-				{ name: "React", level: "Intermediate", logo: SiReact },
-				{ name: "HTML5", level: "Intermediate", logo: SiHtml5 },
-				{ name: "CSS3", level: "Intermediate", logo: SiCss3 },
-				{ name: "Tailwind CSS", level: "Intermediate", logo: SiTailwindcss },
-				{ name: "JavaScript", level: "Intermediate", logo: SiJavascript },
-				{ name: "TypeScript", level: "Intermediate", logo: SiTypescript },
-				{ name: "Spring Boot", level: "Basic", logo: SiSpringboot },
-				{ name: "Java", level: "Advanced", logo: DiJava },
-				{ name: "PostgreSQL", level: "Intermediate", logo: SiPostgresql },
-				{ name: "MySQL", level: "Intermediate", logo: SiMysql },
-				{ name: "Git / GitHub", level: "Intermediate", logo: SiGit },
-				{ name: "Docker", level: "Basic", logo: SiDocker },
-				{ name: "Figma", level: "Basic", logo: SiFigma },
-				{ name: "Linux", level: "Intermediate", logo: SiLinux },
-			],
-			education: [
-				{
-					id: 1,
-					degree: "Bachelor's Degree in Computer Science",
-					institution: "Universidad Nacional del Sur",
-					year: "2023 - Present",
-					desc: "Training in imperative, object-oriented, and logic programming, with experience in Pascal, C, Java, and Prolog. Knowledge of data structures, algorithms, design patterns (including SOLID principles), GUI development, and 2D game development. Experience with operating systems, Linux, memory management, threads, and shell scripting. Skilled in systems analysis and design, requirements elicitation, scientific computing methods, and statistics, with strong mathematical and logical foundations. Proficient in relational database management with SQL, MySQL, and PostgreSQL, including schema design and normalization. Experience in individual and group projects, working collaboratively using Git and GitHub for version control and team coordination.",
-				},
-				{
-					id: 2,
-					degree: "Full-Stack Developer",
-					institution: "Self-Taught",
-					year: "2023 - Present",
-					desc: "Self-taught full-stack development focused on modern web applications. Experience building RESTful APIs with JWT authentication, containerization with Docker and Docker Compose, and PostgreSQL management. Frontend development with React, JavaScript, TypeScript, and Tailwind CSS to create responsive SPA applications. Knowledge of internet protocols, browser security, frontend-backend integration, endpoint design, and production application deployment.",
-				},
-				{
-					id: 3,
-					degree: "English – Advanced Level (C1)",
-					institution: "Cambridge Assessment English",
-					year: "2011 - Present",
-					desc: "Cambridge Advanced C1 certification awarded by Cambridge Assessment English, complemented by Cambridge First Certificate for Schools B2 level. Professional competence in technical oral and written communication, ability to interpret specialized documentation in the technology field, and effective collaboration in international work environments. Over 10 years of continuous English language training.",
-				},
-			],
+		manifesto: "Software, end to end.",
+		journey: {
+			title: "My journey",
 			experience: [
 				{
-					id: 1,
-					role: "Full Stack Developer (Contractor)",
-					company: "WeDevelop (Robotic Crew)",
-					period: "2026 - Present",
-					desc: "Working as a Full Stack Developer contractor on scalable web and mobile applications for different clients. Involved in designing and implementing modern architectures using SSR and CSR with Next.js, building robust GraphQL APIs with Node.js, and handling full frontend-backend integration. Experienced in containerizing services using Docker and Docker Compose to ensure consistent development and deployment environments. Focused on performance, maintainability, and user experience (UX/UI) within distributed agile teams.",
-					tech: [
-						"Next.js",
-						"React",
-						"TypeScript",
-						"Tailwind CSS",
-						"Node.js",
-						"Express.js",
-						"GraphQL",
-						"Apollo Server",
-						"Apollo Client",
-						"PostgreSQL",
-						"OpenAPI",
-						"Zod",
-						"Zustand",
-						"React Native",
-						"Android Studio",
-						"Firebase",
-						"Google Cloud",
-						"Docker",
-						"Docker Compose",
-						"Figma",
-						"SSR / CSR",
-						"UX/UI",
-					],
+					period: "2026 / Now",
+					title: "Full Stack Software Engineer",
+					place: "ModoChanga",
+					desc: "A platform for short-term jobs. I am the sole developer: requirements with the founders, architecture, development, deployment and upkeep of the production server.",
+					tech: "TypeScript, React, Node.js, PostgreSQL, Socket.IO, Docker, Cloudflare, GitHub Actions",
+					photo: "/work/changa-portada.webp",
+				},
+				{
+					period: "2026 / Now",
+					title: "Independent Software Engineer",
+					place: "Systems for retail",
+					desc: "Custom management systems and online stores, from finding the client to maintenance. In several projects I coordinated other students from my degree and reviewed every delivery.",
+					tech: "Next.js, React, TypeScript, PostgreSQL, Drizzle ORM, Docker, Vitest, Playwright",
+					photo: "/work/bonuslife-1.webp",
+				},
+				{
+					period: "2026",
+					title: "Full Stack Software Engineer",
+					place: "WeDevelop",
+					desc: "My first experience at a software company, as a contractor, on web and mobile apps for its clients. It is where I learned most of the stack I use today.",
+					tech: "Next.js, GraphQL, React Native, Firebase, Google Cloud, Docker, Figma",
+				},
+				{
+					period: "2025 / Now",
+					title: "English teacher",
+					place: "Cambridge Institute",
+					desc: "Lessons at different levels. It got me used to explaining complex topics clearly, which I do every day with clients and teams.",
+				},
+				{
+					period: "2020",
+					title: "Research and data analysis",
+					place: "Total Suppliers",
+					desc: "I researched suppliers and industrial technologies for a UK company. I built and cleaned the databases and wrote reports in English that fed the design of its website.",
+					tech: "Data analysis, Excel, Reports in English",
 				},
 			],
+		},
+		education: {
+			title: "Education",
+			items: [
+				{
+					period: "2023 / Now",
+					title: "B.Sc. in Computer Science",
+					place: "Universidad Nacional del Sur",
+					desc: "Final year. Algorithms, compilers, operating systems, networks, databases, software engineering and artificial intelligence.",
+					figure: "9.61",
+					figureLabel: "Average out of 10",
+				},
+				{
+					period: "2024",
+					title: "English C1 Advanced",
+					place: "Cambridge",
+					desc: "C1 Advanced certificate, after the B2 First for Schools in 2022.",
+					figure: "C1",
+					figureLabel: "Advanced level",
+				},
+				{
+					period: "2016 / 2022",
+					title: "Electromechanical Technician",
+					place: "E.E.S.T. No. 1, Ingeniero White",
+					desc: "Automation with PLCs and Arduino, and design and assembly of plastic recycling machines.",
+					figure: "9.72",
+					figureLabel: "Average out of 10",
+				},
+			],
+		},
+		merge: { left: "Back End", right: "Front End", result: "Full Stack" },
+		modochanga: {
+			tagline: "Odd jobs nearby, sorted today.",
+			desc: "A platform to post and find short-term jobs in Argentina. I built it end to end, and it held up through the traffic peaks after being featured by La Brújula 24 and LU32.",
+			credit: "Designed together with the founders.",
+			visit: "Visit modochanga.com",
+			stats: [
+				{ value: 3500, prefix: "+", label: "Registered users" },
+				{ value: 1, label: "Developer" },
+				{ value: 8000, prefix: "+", label: "Automated tests" },
+			],
+			shots: ["List of active jobs", "Detail of a job", "Directory of workers", "Profile of a worker", "Flash Mode promotions"],
+		},
+		projects: {
+			title: "Projects",
+			phrase: "From a compiler to an online store: I learn by building.",
+			drag: "Drag to spin, tap a photo to enlarge it",
+			site: "Visit site",
+			repo: "View code",
+			demo: "Watch demo",
+			close: "Close",
+			zoom: "Enlarge",
+			photo: "Photo",
+			prev: "Previous",
+			next: "Next",
+			items: [
+				{
+					id: "gestion",
+					title: "Retail management",
+					desc: "Stock, point of sale, cash register, customer accounts, roles and audit logs, with an online store built in. My own modular base, adapted and delivered in days.",
+					tech: "Next.js, TypeScript, PostgreSQL, Drizzle ORM",
+					images: shots("panel", 4),
+				},
+				{
+					id: "bonuslife",
+					title: "BonusLife",
+					desc: "Sports supplement store. On the front page, the jar opens as you scroll and introduces each product line.",
+					tech: "Next.js, TypeScript, GSAP, PostgreSQL",
+					images: shots("bonuslife", 2),
+					site: "https://bonus.life",
+				},
+				{
+					id: "prestigio",
+					title: "Prestigio",
+					desc: "Perfume store with retail and wholesale prices, brand filters and a cart that closes the order on WhatsApp.",
+					tech: "Next.js, TypeScript, PostgreSQL, Cloudinary",
+					images: shots("prestigio", 4),
+					site: "https://prestigiobb.com",
+				},
+				{
+					id: "barberia",
+					title: "Prestigio Barbershop",
+					desc: "Website for the barbershop: a 3D chair surrounded by its tools, which move as you scroll, and bookings on WhatsApp.",
+					tech: "JavaScript, Three.js, GSAP, Vite",
+					images: shots("barberia", 2),
+				},
+				{
+					id: "compilador",
+					title: "MiniJava compiler",
+					desc: "A complete compiler in five stages, from lexical analysis to code generation for a stack machine. Tested with tens of thousands of programs.",
+					tech: "Java, Maven, JUnit",
+					images: shots("compilador", 1),
+				},
+				{
+					id: "fia",
+					title: "FIA management",
+					desc: "University team project run with Scrum: calendar, teams, points, technical inspections and penalties across several categories.",
+					tech: "React, Hono, PostgreSQL, Docker",
+					images: shots("fia", 4),
+					ratio: 1.6,
+					repo: `${GITHUB}/fia-project`,
+				},
+				{
+					id: "ml",
+					title: "Movies and neural networks",
+					desc: "Sorting movies into three quality levels, comparing a decision tree with a neural network.",
+					tech: "Python, scikit-learn, Keras",
+					images: shots("ml", 3),
+				},
+				{
+					id: "agentes",
+					title: "Agentic environment",
+					desc: "The setup AI agents work in across my projects: shared rules, automated checks and reviewers that verify each other.",
+					tech: "Claude Code, MCP, OpenCode, Antigravity",
+					images: shots("agentes", 4),
+				},
+				{
+					id: "scala",
+					title: "Summaries and entities",
+					desc: "Summarizes texts, detects people and organizations, and completes them with Wikipedia data.",
+					tech: "Scala 3, Python, spaCy, Docker",
+					images: shots("scala", 1),
+				},
+				{
+					id: "mario",
+					title: "Super Mario Bros",
+					desc: "The classic in plain Java, with no game engine, built by five people. Design patterns, threads and an alternative mode with a DOOM look.",
+					tech: "Java, Swing, UML",
+					images: shots("mario", 3),
+					ratio: 2.05,
+					repo: `${GITHUB}/SuperMarioBros`,
+					demo: "/Super-Mario-Bros.mp4",
+				},
+				{
+					id: "m2blocks",
+					title: "M2 Blocks",
+					desc: "A number puzzle with all its logic in Prolog (merges, gravity and chain reactions) and a React interface.",
+					tech: "Prolog, React",
+					images: shots("m2blocks", 3),
+					ratio: 1.42,
+					repo: `${GITHUB}/M2-Blocks`,
+					demo: "/m2blocks.mp4",
+				},
+				{
+					id: "streamflix",
+					title: "Streamflix",
+					desc: "Movie and series catalogue with search, favourites and login. My first large web project, built without AI assistance.",
+					tech: "React, TypeScript, TMDB API",
+					images: shots("streamflix", 1),
+					ratio: 2.47,
+					repo: `${GITHUB}/StreamFlix`,
+					demo: "/Streamflix.mp4",
+				},
+			],
+		},
+		stack: {
+			title: "Stack",
+			groups: ["Front End", "Back End", "Data", "Infrastructure", "AI and Testing"],
+		},
+		contact: {
+			phrase: "Got an idea? Let's make it real",
+			copy: "Copy email",
+			copied: "Copied!",
+			title: "Let's talk",
+			desc: "A project, an offer or just a hello. I answer personally.",
+			again: "One more blast",
+			name: "Your name",
+			email: "Your email",
+			msg: "Your message",
+			send: "Send",
+			sending: "Sending...",
+			success: "Done! I will get back to you soon.",
+			error: "It could not be sent. Try again or email me.",
+			clock: "in Bahía Blanca",
+			top: "Back to top",
 		},
 	},
 };

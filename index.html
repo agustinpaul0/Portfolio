@@ -1,18 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="/website-icon.png" />
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
-    rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Paul Agustin | Full-Stack Developer</title>
+  <title>Agustín Paul | Full Stack Software Engineer</title>
+  <meta name="description" content="Full Stack Software Engineer en Bahía Blanca, Argentina. Software de punta a punta: ModoChanga, sistemas de gestión y más." />
+  <meta name="theme-color" content="#070a08" />
+  <style>
+    body { background: #070a08; }
+    #curtain { position: fixed; inset: 0; z-index: 100; overflow: hidden; }
+    #curtain > div { position: absolute; inset: 0; }
+    .curtain-back { background: #05331b; }
+    .curtain-front { background: #b8ff54; color: #070a08; display: grid; place-items: center; }
+    .curtain-clip { overflow: hidden; }
+    .curtain-mark { display: grid; justify-items: center; gap: 1.25rem; font: 700 clamp(2.5rem, 7vw, 6.5rem)/1.15 "Bricolage Grotesque Variable", system-ui, sans-serif; letter-spacing: -0.04em; }
+    .curtain-mark svg { width: 7rem; }
+    .curtain-label:empty { display: none; }
+    @media (prefers-reduced-motion: reduce) { #curtain { display: none; } }
+  </style>
 </head>
 
 <body>
+  <div id="curtain" aria-hidden="true">
+    <div class="curtain-back"></div>
+    <div class="curtain-front">
+      <div class="curtain-clip"><div class="curtain-mark">
+        <svg viewBox="0 0 48 40" fill="currentColor" fill-rule="evenodd"><path d="M0 40 18.5 0H34.7a13.25 13.25 0 0 1 0 26.5H30V40H22V30.5H13.4L9 40ZM16.4 24H22V11.9ZM30 7.5V19h4.7a5.75 5.75 0 0 0 0-11.5Z" /></svg>
+        <span class="curtain-label"></span>
+      </div></div>
+    </div>
+  </div>
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

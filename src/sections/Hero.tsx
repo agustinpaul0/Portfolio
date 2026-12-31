@@ -1,55 +1,100 @@
-import { motion } from "framer-motion";
+import { lazy, Suspense, useRef } from "react";
 import { useLanguage } from "../context/LanguageContext";
+import { onReveal } from "../lib/curtain";
+import { gsap, seeded, useScene } from "../lib/motion";
+import { Aurora } from "../components/Aurora";
+import { Chars } from "../components/Chars";
+import { Magnetic } from "../components/Magnetic";
+import { Roll } from "../components/Roll";
+
+const Monogram = lazy(() => import("../components/Monogram"));
 
 export const Hero = () => {
-  const { translation, language } = useLanguage();
-  const cvFile = language === "en" ? "/PAUL_AGUSTIN_CV_EN.pdf" : "/PAUL_AGUSTIN_CV_ES.pdf";
+	const { hero } = useLanguage().translation;
+	const ref = useRef<HTMLElement>(null);
+	const progress = useRef(0);
 
-  return (
-    <section
-      id="hero"
-      className="relative min-h-dvh flex items-center justify-center overflow-hidden pt-36 md:pt-0"
-    >
-      <div className="container mx-auto px-6 relative z-10 text-center">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="flex flex-col items-center"
-        >
-          <span className="font-poppins mt-2 text-accent font-semibold tracking-[0.2em] text-xs md:text-base uppercase mb-4 drop-shadow-[0_0_10px_rgba(168,85,247,0.5)]">
-            {translation.hero.greeting}
-          </span>
+	useScene(ref, (root) => {
+		const chars = gsap.utils.toArray<HTMLElement>(".hero-name .char");
+		const entrance = gsap.from(chars, {
+			yPercent: 130,
+			rotation: (i) => seeded(i) * 25,
+			duration: 1.2,
+			ease: "expo.out",
+			stagger: 0.035,
+			paused: true,
+		});
+		const cancel = onReveal(() => entrance.play());
 
-          <h1 className="font-poppins font-black text-4xl md:text-8xl lg:text-9xl tracking-tighter text-white mb-2 leading-tight md:leading-[0.9]">
-            PAUL<span className="text-gradient md:ml-8 block md:inline">AGUSTIN</span>
-          </h1>
+		gsap
+			.timeline({
+				defaults: { ease: "none" },
+				scrollTrigger: {
+					trigger: root,
+					start: "top top",
+					end: "bottom bottom",
+					scrub: 0.6,
+					onUpdate: (self) => (progress.current = self.progress),
+				},
+			})
+			.to(".hero-foot", { autoAlpha: 0, y: 30, duration: 0.08 }, 0)
+			.to(".hero-letter", {
+				y: () => innerHeight * 1.1,
+				rotation: (i) => seeded(i, 2) * 70,
+				ease: "power2.in",
+				duration: 0.3,
+				stagger: { each: 0.012, from: "random" },
+			}, 0.02)
+			.fromTo(".hero-left", { x: () => -innerWidth }, { x: 0, ease: "power3.out", duration: 0.24 }, 0.36)
+			.fromTo(".hero-right", { x: () => innerWidth }, { x: 0, ease: "power3.out", duration: 0.24 }, 0.42)
+			.to(".hero-left", { x: () => innerWidth * 0.06, duration: 0.2 }, 0.62)
+			.to(".hero-right", { x: () => -innerWidth * 0.06, duration: 0.2 }, 0.62)
+			.to(".hero-frame", { scale: 0.92, borderRadius: 44, duration: 0.18 }, 0.82);
+		return cancel;
+	});
 
-          <div className="h-1 w-16 md:w-32 bg-linear-to-r from-accent to-accentHover my-4 md:my-8 rounded-full shadow-[0_0_20px_#a855f7]"></div>
+	/* Two wrappers per letter: the entrance moves the inner one, the scroll moves the outer one */
+	const line = (text: string) => (
+		<span className="hero-line">
+			{[...text].map((char, i) => (
+				<span key={i} className="hero-letter">
+					<span className="char">{char}</span>
+				</span>
+			))}
+		</span>
+	);
 
-          <h2 className="font-poppins text-lg md:text-5xl text-gray-300 font-light max-w-2xl mx-auto leading-relaxed">
-            <span className="font-semibold text-white">
-							{translation.hero.role}
+	return (
+		<section ref={ref} id="inicio" data-section="inicio" className="hero scene" style={{ "--len": 3.2 } as React.CSSProperties}>
+			<div className="stage">
+				<div className="hero-frame">
+					<Aurora progress={progress} />
+					<Suspense fallback={null}>
+						<Monogram progress={progress} />
+					</Suspense>
+					<h1 className="hero-name">
+						<span className="sr-only">Agustín Paul, {hero.left} {hero.right}</span>
+						<span aria-hidden="true" data-chars>
+							{line("AGUSTÍN")}
+							<span className="hero-second">
+								{line("PAUL")}
+								<span className="ap-spot" />
+							</span>
 						</span>
-          </h2>
-
-          <p className="mt-4 md:mt-8 text-gray-400 text-base md:text-xl max-w-2xl px-4 md:px-0">
-            {translation.hero.description}
-          </p>
-
-          <div className="mt-8 md:mt-10 flex flex-col sm:flex-row flex-wrap justify-center gap-4 md:gap-6 text-base md:text-lg w-full px-6 sm:px-0">
-            <a href="#portfolio" className="btn-neon w-full sm:w-auto">
-              {translation.hero.portfolio_btn_txt}
-            </a>
-            <a href="#contact" className="btn-neon-alt w-full sm:w-auto">
-              {translation.hero.contact_btn_txt}
-            </a>
-            <a href={cvFile} download className="btn-neon-outline flex items-center justify-center gap-2 w-full sm:w-auto">
-              {translation.hero.cv_btn_txt}
-            </a>
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  );
+					</h1>
+					<p className="hero-roles" aria-hidden="true">
+						<Chars className="hero-left" text={hero.left} />
+						<Chars className="hero-right" text={hero.right} />
+					</p>
+					<div className="hero-foot">
+						<p>{hero.intro}</p>
+						<span className="hero-scroll" aria-hidden="true">{hero.scroll}</span>
+						<Magnetic>
+							<a className="btn fill" href={hero.cvFile} download><Roll>{hero.cv}</Roll></a>
+						</Magnetic>
+					</div>
+				</div>
+			</div>
+		</section>
+	);
 };

@@ -1,4 +1,4 @@
-import { gsap, glideTo, jumpTo, lockScroll, motionOK, ScrollTrigger } from "./motion";
+import { gsap, jumpTo, lockScroll, motionOK, ScrollTrigger } from "./motion";
 
 /* The loading screen. It lives in index.html, so it covers the page before any script runs,
    and it closes again for every jump between sections. */
@@ -116,9 +116,8 @@ export const travel = async (id: string, label: string, change?: () => void) => 
 		return true;
 	}
 	if (busy) return false;
-	/* The contact scene is played for the visitor, so the form is there when it ends */
-	const finale = id === "contacto" && !change;
-	const end = () => document.documentElement.scrollHeight - innerHeight;
+	/* Whoever asks for the contact section wants the form, which is at the end of its scene */
+	const form = id === "contacto" && !change;
 	await finish(async () => {
 		await close(label);
 		if (change) {
@@ -126,10 +125,9 @@ export const travel = async (id: string, label: string, change?: () => void) => 
 			await frames(2);
 		}
 		goToStart(id);
-		if (finale) jumpTo(end() - innerHeight * 3.3);
+		if (form) jumpTo(document.documentElement.scrollHeight - innerHeight);
 		await wait(150);
 		await open();
 	});
-	if (finale) glideTo(end(), 6);
 	return true;
 };

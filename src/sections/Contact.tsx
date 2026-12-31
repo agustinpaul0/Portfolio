@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "../context/LanguageContext";
-import { travel } from "../lib/curtain";
+import { isTravelling, travel } from "../lib/curtain";
 import { burst } from "../lib/burst";
 import { clamp01, gsap, useScene } from "../lib/motion";
 import { Aurora } from "../components/Aurora";
@@ -76,8 +76,8 @@ export const Contact = () => {
 				defaults: { ease: "none" },
 				scrollTrigger: { trigger: root, start: "top 55%", end: "bottom bottom", scrub: 1.2, onRefresh: () => { layout(); write(state.p); } },
 				onUpdate() {
-					const now = this.progress();
-					if (before < BLAST && now >= BLAST) burst(innerWidth / 2, innerHeight * 0.82, 9);
+					const now = this.time();
+					if (before < BLAST && now >= BLAST && !isTravelling()) burst(innerWidth / 2, innerHeight * 0.82, 9);
 					before = now;
 				},
 			})
@@ -91,7 +91,9 @@ export const Contact = () => {
 			.set([".blast", ".dot"], { autoAlpha: 0 }, BLAST + 0.27)
 			.fromTo(".end-card", { inset: "0px", borderRadius: 0 }, { inset: "10px", borderRadius: 22, duration: 0.06 }, BLAST + 0.27)
 			.fromTo(".end-title .char", { yPercent: 120, rotation: 25 }, { yPercent: 0, rotation: 0, ease: "back.out(1.7)", duration: 0.07, stagger: 0.006 }, BLAST + 0.17)
-			.fromTo(".end-item", { y: 70, autoAlpha: 0 }, { y: 0, autoAlpha: 1, ease: "power2.out", duration: 0.07, stagger: 0.018 }, BLAST + 0.2);
+			.fromTo(".end-item", { y: 70, autoAlpha: 0 }, { y: 0, autoAlpha: 1, ease: "power2.out", duration: 0.07, stagger: 0.018 }, BLAST + 0.2)
+			/* The last stretch changes nothing: a small scroll up must not take the form apart */
+			.to({}, { duration: 0.15 });
 	});
 
 	const copy = async () => {
@@ -125,7 +127,7 @@ export const Contact = () => {
 	};
 
 	return (
-		<section ref={ref} data-section="contacto" className="contact scene" style={{ "--len": 8 } as React.CSSProperties}>
+		<section ref={ref} data-section="contacto" className="contact scene" style={{ "--len": 9 } as React.CSSProperties}>
 			<span id="contacto" className="contact-anchor" />
 			<div className="stage">
 				<p className="phrase-box">

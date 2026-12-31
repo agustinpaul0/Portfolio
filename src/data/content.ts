@@ -33,7 +33,7 @@ export interface Project {
 
 export interface Content {
 	meta: { title: string };
-	nav: { journey: string; education: string; modochanga: string; projects: string; stack: string; contact: string };
+	nav: { journey: string; education: string; modochanga: string; projects: string; stack: string; contact: string; menu: string; close: string };
 	hero: { left: string; right: string; intro: string; scroll: string; cv: string; cvFile: string };
 	manifesto: string;
 	journey: { title: string; experience: JourneyRow[] };
@@ -81,6 +81,8 @@ export const data: Record<Language, Content> = {
 			projects: "Proyectos",
 			stack: "Stack",
 			contact: "Contacto",
+			menu: "Abrir el menú",
+			close: "Cerrar el menú",
 		},
 		hero: {
 			left: "Full Stack",
@@ -317,6 +319,8 @@ export const data: Record<Language, Content> = {
 			projects: "Projects",
 			stack: "Stack",
 			contact: "Contact",
+			menu: "Open menu",
+			close: "Close menu",
 		},
 		hero: {
 			left: "Full Stack",

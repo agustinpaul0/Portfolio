@@ -126,10 +126,10 @@ export const travel = async (id: string, label: string, change?: () => void) => 
 			await frames(2);
 		}
 		goToStart(id);
-		if (finale) jumpTo(end() - innerHeight * 1.5);
+		if (finale) jumpTo(end() - innerHeight * 3.3);
 		await wait(150);
 		await open();
 	});
-	if (finale) glideTo(end(), 2.6);
+	if (finale) glideTo(end(), 6);
 	return true;
 };

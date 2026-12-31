@@ -61,6 +61,6 @@ export const jumpTo = (y: number) => {
 };
 
 export const glideTo = (y: number, duration: number) =>
-	lenis?.scrollTo(y, { duration, easing: (t) => 1 - (1 - t) ** 2.2 });
+	lenis?.scrollTo(y, { duration, easing: (t) => (1 - Math.cos(Math.PI * t)) / 2 });
 
 export { gsap, ScrollTrigger };

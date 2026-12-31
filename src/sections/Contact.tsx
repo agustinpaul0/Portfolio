@@ -74,7 +74,7 @@ export const Contact = () => {
 		gsap
 			.timeline({
 				defaults: { ease: "none" },
-				scrollTrigger: { trigger: root, start: "top 55%", end: "bottom bottom", scrub: 0.6, onRefresh: () => { layout(); write(state.p); } },
+				scrollTrigger: { trigger: root, start: "top 55%", end: "bottom bottom", scrub: 1.2, onRefresh: () => { layout(); write(state.p); } },
 				onUpdate() {
 					const now = this.progress();
 					if (before < BLAST && now >= BLAST) burst(innerWidth / 2, innerHeight * 0.82, 9);
@@ -125,7 +125,7 @@ export const Contact = () => {
 	};
 
 	return (
-		<section ref={ref} data-section="contacto" className="contact scene" style={{ "--len": 3.9 } as React.CSSProperties}>
+		<section ref={ref} data-section="contacto" className="contact scene" style={{ "--len": 8 } as React.CSSProperties}>
 			<span id="contacto" className="contact-anchor" />
 			<div className="stage">
 				<p className="phrase-box">

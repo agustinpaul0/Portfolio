@@ -85,7 +85,7 @@ main { position: relative; }
 }
 
 /* Header */
-.header { position: fixed; inset: 1.25rem 0 auto; z-index: 50; display: flex; justify-content: center; pointer-events: none; transition: translate 0.6s var(--out); }
+.header { position: fixed; inset: 1.25rem 0 auto; z-index: 50; display: flex; justify-content: center; pointer-events: none; will-change: translate; transition: translate 0.6s var(--out); }
 .header > * { pointer-events: auto; }
 .header.is-hidden:not(:focus-within) { translate: 0 -160%; }
 .header-logo { position: absolute; left: 1.75rem; top: 0; width: 4.2rem; padding: 0.7rem 0.9rem; border-radius: 99px; background: rgb(7 10 8 / 0.82); color: var(--bone); transition: rotate 0.6s var(--out); }
@@ -363,7 +363,8 @@ html:not(.motion) { scrollbar-width: thin; scrollbar-color: var(--acid) var(--bl
 	.pill a { padding-inline: 0.7rem; }
 }
 @media (max-width: 800px) {
-	.pill { margin-left: 3.75rem; }
+	/* Blurring what is behind on every frame is what makes a phone stutter */
+	.pill { margin-left: 3.75rem; background: rgb(7 10 8 / 0.94); backdrop-filter: none; }
 	.pill a[href="#recorrido"], .pill a[href="#formacion"], .pill a[href="#modochanga"], .pill a[href="#stack"] { display: none; }
 	.header-logo { left: 1.1rem; }
 	.hero-name { font-size: 21.5vw; place-content: start center; padding-top: 16svh; }

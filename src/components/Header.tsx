@@ -25,10 +25,21 @@ export const Header = ({ build }: { build: number }) => {
 	] as const;
 
 	useEffect(() => {
+		/* The bar only reacts to a decided movement: a finger trembles, and phones bounce at the edges */
+		let turn = window.scrollY;
+		let down = false;
 		const page = ScrollTrigger.create({
 			start: 0,
 			end: "max",
-			onUpdate: (self) => setHidden(!isTravelling() && self.direction === 1 && self.scroll() > innerHeight * 0.5),
+			onUpdate: (self) => {
+				const y = Math.min(Math.max(self.scroll(), 0), self.end);
+				if (down ? y > turn : y < turn) turn = y;
+				else if (Math.abs(y - turn) > 48) {
+					down = !down;
+					turn = y;
+				}
+				setHidden(!isTravelling() && down && y > innerHeight * 0.5);
+			},
 		});
 		const sections = links.map(([id]) =>
 			ScrollTrigger.create({

@@ -263,10 +263,10 @@ html:not(.motion) { scrollbar-width: thin; scrollbar-color: var(--acid) var(--bl
 @media (min-width: 801px) {
 	.motion .pj-item { height: 200svh; }
 	.motion .pj-pin { position: sticky; top: 0; }
-	.motion .pj-line { display: block; width: 9rem; height: 3px; border-radius: 3px; background: var(--line-color); overflow: hidden; }
-	.pj-line i { display: block; height: 100%; background: var(--acid); transform-origin: 0 50%; }
 }
 .pj-line { display: none; }
+.pj-line i { display: block; height: 100%; background: var(--acid); transform-origin: 0 50%; }
+.motion .pj-line { display: block; width: 9rem; height: 3px; border-radius: 3px; background: var(--line-color); overflow: hidden; }
 .pj-item:nth-child(even) .pj-pin { grid-template-columns: minmax(0, 9fr) minmax(0, 13fr); }
 .pj-item:nth-child(even) .photos { order: 2; }
 /* --k is the height of the group in units of its large photo, so that all of it fits on the screen */
@@ -421,7 +421,11 @@ html:not(.motion) { scrollbar-width: thin; scrollbar-color: var(--acid) var(--bl
 	.mc-phone { border-width: 4px; border-radius: 1.4rem; }
 	.mc-phone img { border-radius: 1.1rem; }
 	.edu { padding-inline: 0.6rem; }
-	.pj-pin, .pj-item:nth-child(even) .pj-pin { grid-template-columns: minmax(0, 1fr); gap: 2rem; min-height: 0; padding-block: 0 7rem; }
+	.pj-pin, .pj-item:nth-child(even) .pj-pin { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; min-height: 0; padding-block: 0 7rem; }
+	/* Each project also stops here for a while. One taller than the screen stops once its end is in view */
+	.motion .pj-pin.pj-pin { position: sticky; top: min(0px, 100svh - var(--h, 100svh)); min-height: 100svh; align-content: center; padding-block: 5rem 2.5rem; }
+	.motion .pj-item::after { content: ""; display: block; height: 100svh; }
+	.pj-copy { gap: 1.1rem; }
 	.pj-item:nth-child(even) .photos { order: 0; }
 	.photos { max-width: none; gap: 0.6rem; }
 	.photo { border-radius: 12px; }

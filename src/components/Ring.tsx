@@ -82,8 +82,11 @@ const Ring = ({ photos, progress, label, onPick }: Props) => {
 		const spin = { drag: 0, idle: 0, speed: 0 };
 		const pointer = new THREE.Vector2(9, 9);
 		const ray = new THREE.Raycaster();
-		let press: { x: number; last: number; moved: boolean; id: number } | null = null;
+		let press: { x: number; last: number; time: number; moved: boolean; id: number } | null = null;
 		let hovered = -1;
+		/* Radians turned by a drag across the whole screen, and the fastest it may keep spinning */
+		let grip = 3.4;
+		let limit = 5;
 		let visible = false;
 		let frame = 0;
 		let before = 0;
@@ -133,6 +136,10 @@ const Ring = ({ photos, progress, label, onPick }: Props) => {
 			const share = w > 800 ? 0.72 : 1.7;
 			camera.position.z = Math.max(10, RADIUS / (Math.tan(THREE.MathUtils.degToRad(15)) * camera.aspect * share));
 			camera.updateProjectionMatrix();
+			/* On a phone the nearest photo stays under the finger */
+			const phone = w <= 800;
+			grip = phone ? (2 * (camera.position.z - RADIUS) * Math.tan(THREE.MathUtils.degToRad(15)) * camera.aspect) / RADIUS : 3.4;
+			limit = phone ? 1.6 : 5;
 		};
 		const aim = (e: PointerEvent) => {
 			const r = canvas.getBoundingClientRect();
@@ -140,7 +147,7 @@ const Ring = ({ photos, progress, label, onPick }: Props) => {
 		};
 		const down = (e: PointerEvent) => {
 			if (e.button || press) return;
-			press = { x: e.clientX, last: e.clientX, moved: false, id: e.pointerId };
+			press = { x: e.clientX, last: e.clientX, time: e.timeStamp, moved: false, id: e.pointerId };
 			spin.speed = 0;
 			canvas.setPointerCapture(e.pointerId);
 		};
@@ -151,16 +158,20 @@ const Ring = ({ photos, progress, label, onPick }: Props) => {
 				if (press.moved) {
 					setHovered(-1);
 					canvas.classList.add("is-dragging");
-					const delta = ((e.clientX - press.last) / canvas.clientWidth) * 3.4;
+					const delta = ((e.clientX - press.last) / canvas.clientWidth) * grip;
+					const seconds = Math.max(4, e.timeStamp - press.time) / 1000;
 					spin.drag += delta;
-					spin.speed = gsap.utils.clamp(-5, 5, spin.speed * 0.6 + delta * 60 * 0.4);
+					spin.speed = gsap.utils.clamp(-limit, limit, spin.speed * 0.6 + (delta / seconds) * 0.4);
 				}
 				press.last = e.clientX;
+				press.time = e.timeStamp;
 			} else if (e.pointerType === "mouse") setHovered(pick());
 		};
 		const up = (e: PointerEvent) => {
 			if (!press || press.id !== e.pointerId) return;
-			const { moved } = press;
+			const { moved, time } = press;
+			/* Held still before letting go: it stays where it was left */
+			if (e.timeStamp - time > 90) spin.speed = 0;
 			press = null;
 			canvas.classList.remove("is-dragging");
 			if (moved || e.type !== "pointerup") return;

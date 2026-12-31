@@ -35,6 +35,11 @@ export const Projects = () => {
 	const ref = useRef<HTMLElement>(null);
 
 	useScene(ref, () => {
+		/* Phones need the real height of each project to know where it has to stop */
+		const sizes = new ResizeObserver((entries) => {
+			for (const { target } of entries) (target as HTMLElement).style.setProperty("--h", `${(target as HTMLElement).offsetHeight}px`);
+		});
+		gsap.utils.toArray<HTMLElement>(".pj-pin").forEach((pin) => sizes.observe(pin));
 		gsap.from(".pj-title .char", {
 			yPercent: 120, rotation: 12, duration: 1, ease: "expo.out", stagger: 0.03,
 			scrollTrigger: { trigger: ".pj-title", start: "top 85%" },
@@ -50,6 +55,7 @@ export const Projects = () => {
 				scaleX: 1, ease: "none", scrollTrigger: { trigger: item, start: "top top", end: "bottom bottom", scrub: 0.6 },
 			});
 		});
+		return () => sizes.disconnect();
 	});
 
 	return (
